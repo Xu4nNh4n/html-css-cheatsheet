@@ -1,0 +1,1588 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML5 Cheat Sheet - Tài Liệu Ghi Nhớ</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&family=Fira+Code:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="cheatsheet.css">
+</head>
+
+<body>
+
+    <!-- HERO -->
+    <header class="hero">
+        <h1>📋 HTML5 Cheat Sheet</h1>
+        <p class="subtitle">Tài liệu ghi nhớ đầy đủ — Từ cơ bản đến nâng cao</p>
+    </header>
+
+    <div class="page-wrapper">
+
+        <!-- SIDEBAR -->
+        <nav class="toc">
+            <h2>📑 Mục Lục</h2>
+            <ul>
+                <li><a href="#sec-structure">1. Cấu trúc cơ bản</a></li>
+                <li><a href="#sec-text">2. Thẻ văn bản</a></li>
+                <li><a href="#sec-link-img">3. Liên kết & Hình ảnh</a></li>
+                <li><a href="#sec-list">4. Danh sách</a></li>
+                <li><a href="#sec-table">5. Bảng</a></li>
+                <li><a href="#sec-form">6. Form</a></li>
+                <li><a href="#sec-semantic">7. Thẻ Semantic</a></li>
+                <li><a href="#sec-media">8. Media</a></li>
+                <li><a href="#sec-attrs">9. Thuộc tính phổ biến</a></li>
+                <li><a href="#sec-meta">10. Meta & Head</a></li>
+                <li><a href="#sec-misc">11. Thẻ khác</a></li>
+            </ul>
+        </nav>
+
+        <!-- MAIN -->
+        <main>
+
+            <!-- ====== 1. CẤU TRÚC CƠ BẢN ====== -->
+            <section id="sec-structure" class="card">
+                <h2>1. 🏗️ Cấu Trúc Cơ Bản Của File HTML</h2>
+                <p class="desc">Mọi file HTML đều bắt đầu với cấu trúc chuẩn này. Đây là "bộ xương" của trang web.</p>
+                <div class="code-block">
+                    <pre><code>&lt;!DOCTYPE html&gt;          <span class="cm">// Khai báo HTML5</span>
+&lt;html lang="vi"&gt;          <span class="cm">// Thẻ gốc, lang = ngôn ngữ</span>
+&lt;head&gt;                    <span class="cm">// Phần thông tin trang (không hiển thị)</span>
+    &lt;meta charset="UTF-8"&gt;           <span class="cm">// Bảng mã ký tự</span>
+    &lt;meta name="viewport"
+     content="width=device-width,
+     initial-scale=1.0"&gt;             <span class="cm">// Responsive</span>
+    &lt;title&gt;Tiêu đề tab&lt;/title&gt;      <span class="cm">// Tiêu đề tab trình duyệt</span>
+    &lt;link rel="stylesheet"
+     href="style.css"&gt;               <span class="cm">// Liên kết CSS</span>
+&lt;/head&gt;
+&lt;body&gt;                    <span class="cm">// Phần nội dung hiển thị</span>
+    &lt;!-- Nội dung ở đây --&gt;
+    &lt;script src="app.js"&gt;&lt;/script&gt;   <span class="cm">// JavaScript</span>
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+                </div>
+                <div class="tag-grid">
+                    <div class="tag-card">
+                        <code>&lt;!DOCTYPE html&gt;</code>
+                        <p>Khai báo loại tài liệu là HTML5. <strong>Luôn đặt ở dòng đầu tiên.</strong></p>
+                    </div>
+                    <div class="tag-card">
+                        <code>&lt;html&gt;</code>
+                        <p>Thẻ gốc bao toàn bộ trang. Dùng <code>lang="vi"</code> cho tiếng Việt.</p>
+                    </div>
+                    <div class="tag-card">
+                        <code>&lt;head&gt;</code>
+                        <p>Chứa meta, title, CSS, font — không hiển thị trên trang.</p>
+                    </div>
+                    <div class="tag-card">
+                        <code>&lt;body&gt;</code>
+                        <p>Chứa toàn bộ nội dung hiển thị cho người dùng.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ====== 2. THẺ VĂN BẢN ====== -->
+            <section id="sec-text" class="card">
+                <h2>2. ✍️ Thẻ Văn Bản</h2>
+                <p class="desc">Các thẻ hiển thị và định dạng nội dung chữ.</p>
+
+                <h3>📌 Heading (Tiêu đề)</h3>
+                <div class="code-block">
+                    <pre><code>&lt;h1&gt;Tiêu đề quan trọng nhất&lt;/h1&gt;   <span class="cm">// Chỉ dùng 1 lần/trang (SEO)</span>
+&lt;h2&gt;Tiêu đề phụ&lt;/h2&gt;               <span class="cm">// Chia section</span>
+&lt;h3&gt;Tiêu đề nhỏ hơn&lt;/h3&gt;           <span class="cm">// Chi tiết hơn</span>
+&lt;h4&gt;...&lt;/h4&gt; &lt;h5&gt;...&lt;/h5&gt; &lt;h6&gt;...&lt;/h6&gt;  <span class="cm">// Ít dùng, h6 nhỏ nhất</span></code></pre>
+                </div>
+                <div class="demo-area">
+                    <h1 style="font-size:1.8rem;color:#f472b6">H1 - Tiêu đề chính</h1>
+                    <h2 style="font-size:1.4rem;color:#a78bfa">H2 - Tiêu đề phụ</h2>
+                    <h3 style="font-size:1.15rem;color:#38bdf8">H3 - Cấp 3</h3>
+                    <h4 style="font-size:1rem;color:#34d399">H4 - Cấp 4</h4>
+                    <h5 style="font-size:0.9rem;color:#fbbf24">H5 - Cấp 5</h5>
+                    <h6 style="font-size:0.8rem;color:#fb923c">H6 - Cấp 6</h6>
+                </div>
+
+                <h3>📌 Đoạn văn & Inline</h3>
+                <table class="ref-table">
+                    <thead>
+                        <tr>
+                            <th>Thẻ</th>
+                            <th>Cú pháp</th>
+                            <th>Công dụng</th>
+                            <th>Khi nào dùng</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>&lt;p&gt;</code></td>
+                            <td><code>&lt;p&gt;Đoạn văn&lt;/p&gt;</code></td>
+                            <td>Tạo đoạn văn bản, tự xuống dòng</td>
+                            <td>Viết nội dung chính, mô tả</td>
+                        </tr>
+                        <tr>
+                            <td><code>&lt;br&gt;</code></td>
+                            <td><code>Dòng 1&lt;br&gt;Dòng 2</code></td>
+                            <td>Xuống dòng (không tạo đoạn mới)</td>
+                            <td>Xuống dòng trong thơ, địa chỉ</td>
+                        </tr>
+                        <tr>
+                            <td><code>&lt;hr&gt;</code></td>
+                            <td><code>&lt;hr&gt;</code></td>
+                            <td>Đường kẻ ngang phân cách</td>
+                            <td>Phân tách nội dung khác chủ đề</td>
+                        </tr>
+                        <tr>
+                            <td><code>&lt;span&gt;</code></td>
+                            <td><code>&lt;span class="red"&gt;chữ&lt;/span&gt;</code></td>
+                            <td>Bọc inline, không có ý nghĩa riêng</td>
+                            <td>Cần style 1 phần text</td>
+                        </tr>
+                        <tr>
+                            <td><code>&lt;strong&gt;</code></td>
+                            <td><code>&lt;strong&gt;Quan trọng&lt;/strong&gt;</code></td>
+                            <td><strong>In đậm</strong> + nhấn mạnh (SEO)</td>
+                            <td>Nội dung quan trọng cần nhấn mạnh</td>
+                        </tr>
+                        <tr>
+                            <td><code>&lt;em&gt;</code></td>
+                            <td><code>&lt;em&gt;Nhấn mạnh&lt;/em&gt;</code></td>
+                            <td><em>In nghiêng</em> + nhấn mạnh (SEO)</td>
+                            <td>Nhấn mạnh ngữ nghĩa</td>
+                        </tr>
+                        <tr>
+                            <td><code>&lt;b&gt;</code></td>
+                            <td><code>&lt;b&gt;Chữ đậm&lt;/b&gt;</code></td>
+                            <td><b>In đậm</b> (chỉ style, không SEO)</td>
+                            <td>Đậm thuần hiển thị</td>
+                        </tr>
+                        <tr>
+                            <td><code>&lt;i&gt;</code></td>
+                            <td><code>&lt;i&gt;Chữ nghiêng&lt;/i&gt;</code></td>
+                            <td><i>In nghiêng</i> (chỉ style)</td>
+                            <td>Thuật ngữ, tên sách</td>
+                        </tr>
+                        <tr>
+                            <td><code>&lt;u&gt;</code></td>
+                            <td><code>&lt;u&gt;Gạch chân&lt;/u&gt;</code></td>
+                            <td><u>Gạch dưới</u></td>
+                            <td>Đánh dấu lỗi chính tả</td>
+                        </tr>
+                        <tr>
+                            <td><code>&lt;s&gt;</code></td>
+                            <td><code>&lt;s&gt;Gạch ngang&lt;/s&gt;</code></td>
+                            <td><s>Gạch ngang</s> (nội dung cũ)</td>
+                            <td>Giá cũ, thông tin hết hạn</td>
+                        </tr>
+                        <tr>
+                            <td><code>&lt;mark&gt;</code></td>
+                            <td><code>&lt;mark&gt;Highlight&lt;/mark&gt;</code></td>
+                            <td><mark>Tô sáng</mark> nền vàng</td>
+                            <td>Highlight kết quả tìm kiếm</td>
+                        </tr>
+                        <tr>
+                            <td><code>&lt;small&gt;</code></td>
+                            <td><code>&lt;small&gt;Nhỏ&lt;/small&gt;</code></td>
+                            <td><small>Chữ nhỏ hơn</small></td>
+                            <td>Ghi chú, bản quyền</td>
+                        </tr>
+                        <tr>
+                            <td><code>&lt;sub&gt;</code></td>
+                            <td><code>H&lt;sub&gt;2&lt;/sub&gt;O</code></td>
+                            <td>Chỉ số dưới: H<sub>2</sub>O</td>
+                            <td>Công thức hoá học</td>
+                        </tr>
+                        <tr>
+                            <td><code>&lt;sup&gt;</code></td>
+                            <td><code>x&lt;sup&gt;2&lt;/sup&gt;</code></td>
+                            <td>Chỉ số trên: x<sup>2</sup></td>
+                            <td>Luỹ thừa, chú thích</td>
+                        </tr>
+                        <tr>
+                            <td><code>&lt;code&gt;</code></td>
+                            <td><code>&lt;code&gt;var x&lt;/code&gt;</code></td>
+                            <td><code>Code inline</code></td>
+                            <td>Hiển thị mã nguồn ngắn</td>
+                        </tr>
+                        <tr>
+                            <td><code>&lt;pre&gt;</code></td>
+                            <td><code>&lt;pre&gt;  giữ  format  &lt;/pre&gt;</code></td>
+                            <td>Giữ nguyên khoảng trắng & xuống dòng</td>
+                            <td>Hiển thị code block</td>
+                        </tr>
+                        <tr>
+                            <td><code>&lt;blockquote&gt;</code></td>
+                            <td><code>&lt;blockquote&gt;Trích dẫn&lt;/blockquote&gt;</code></td>
+                            <td>Đoạn trích dẫn (thụt vào)</td>
+                            <td>Trích lời người khác</td>
+                        </tr>
+                        <tr>
+                            <td><code>&lt;abbr&gt;</code></td>
+                            <td><code>&lt;abbr title="HyperText"&gt;HTML&lt;/abbr&gt;</code></td>
+                            <td>Viết tắt, hover hiện đầy đủ</td>
+                            <td>Giải thích từ viết tắt</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- ====== 3. LIÊN KẾT & HÌNH ẢNH ====== -->
+            <section id="sec-link-img" class="card">
+                <h2>3. 🔗 Liên Kết & Hình Ảnh</h2>
+                <p class="desc">Thẻ tạo hyperlink và nhúng hình ảnh vào trang.</p>
+
+                <h3>📌 Thẻ &lt;a&gt; — Liên kết</h3>
+                <div class="code-block">
+                    <pre><code><span class="cm">// Liên kết cơ bản</span>
+&lt;a href="https://google.com"&gt;Google&lt;/a&gt;
+
+<span class="cm">// Mở tab mới</span>
+&lt;a href="url" target="_blank" rel="noopener"&gt;Mở tab mới&lt;/a&gt;
+
+<span class="cm">// Liên kết nội bộ (anchor)</span>
+&lt;a href="#section-id"&gt;Nhảy đến section&lt;/a&gt;
+
+<span class="cm">// Liên kết email / điện thoại</span>
+&lt;a href="mailto:abc@mail.com"&gt;Gửi email&lt;/a&gt;
+&lt;a href="tel:+84123456789"&gt;Gọi điện&lt;/a&gt;
+
+<span class="cm">// Download file</span>
+&lt;a href="file.pdf" download&gt;Tải file&lt;/a&gt;</code></pre>
+                </div>
+                <table class="ref-table compact">
+                    <thead>
+                        <tr>
+                            <th>Thuộc tính</th>
+                            <th>Giá trị</th>
+                            <th>Công dụng</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>href</code></td>
+                            <td>URL, #id, mailto:, tel:</td>
+                            <td>Đích đến của liên kết</td>
+                        </tr>
+                        <tr>
+                            <td><code>target</code></td>
+                            <td>_blank, _self, _parent, _top</td>
+                            <td>Cách mở link (_blank = tab mới)</td>
+                        </tr>
+                        <tr>
+                            <td><code>rel</code></td>
+                            <td>noopener, noreferrer</td>
+                            <td>Bảo mật khi target="_blank"</td>
+                        </tr>
+                        <tr>
+                            <td><code>download</code></td>
+                            <td>(tên file)</td>
+                            <td>Tải thay vì mở</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <!-- DEMO: Thẻ <a> minh hoạ -->
+                <h3>🔍 Demo: Các loại liên kết</h3>
+                <div class="demo-area">
+                    <p class="demo-label">🔗 href — Đích đến (URL, #id, mailto, tel)</p>
+                    <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px">
+                        <!-- href = URL thường -->
+                        <a href="https://www.google.com"
+                            style="display:inline-flex;align-items:center;gap:6px;padding:8px 16px;background:rgba(99,102,241,0.2);border:1px solid rgba(99,102,241,0.4);border-radius:8px;color:#a5b4fc;text-decoration:none;font-size:0.85rem;transition:all 0.2s"
+                            onmouseover="this.style.background='rgba(99,102,241,0.35)'"
+                            onmouseout="this.style.background='rgba(99,102,241,0.2)'">
+                            🌐 href="URL" — Mở cùng tab
+                        </a>
+                        <!-- href = #anchor -->
+                        <a href="#sec-structure"
+                            style="display:inline-flex;align-items:center;gap:6px;padding:8px 16px;background:rgba(52,211,153,0.15);border:1px solid rgba(52,211,153,0.4);border-radius:8px;color:#6ee7b7;text-decoration:none;font-size:0.85rem;transition:all 0.2s"
+                            onmouseover="this.style.background='rgba(52,211,153,0.3)'"
+                            onmouseout="this.style.background='rgba(52,211,153,0.15)'">
+                            ⚓ href="#id" — Nhảy đến Section 1
+                        </a>
+                        <!-- href = mailto -->
+                        <a href="mailto:demo@example.com"
+                            style="display:inline-flex;align-items:center;gap:6px;padding:8px 16px;background:rgba(244,114,182,0.15);border:1px solid rgba(244,114,182,0.4);border-radius:8px;color:#f9a8d4;text-decoration:none;font-size:0.85rem;transition:all 0.2s"
+                            onmouseover="this.style.background='rgba(244,114,182,0.3)'"
+                            onmouseout="this.style.background='rgba(244,114,182,0.15)'">
+                            ✉️ href="mailto:" — Mở app email
+                        </a>
+                        <!-- href = tel -->
+                        <a href="tel:+84123456789"
+                            style="display:inline-flex;align-items:center;gap:6px;padding:8px 16px;background:rgba(251,191,36,0.15);border:1px solid rgba(251,191,36,0.4);border-radius:8px;color:#fcd34d;text-decoration:none;font-size:0.85rem;transition:all 0.2s"
+                            onmouseover="this.style.background='rgba(251,191,36,0.3)'"
+                            onmouseout="this.style.background='rgba(251,191,36,0.15)'">
+                            📞 href="tel:" — Gọi điện
+                        </a>
+                    </div>
+
+                    <p class="demo-label">🆕 target — Cách mở link (4 giá trị)</p>
+                    <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px">
+                        <a href="https://www.google.com"
+                            style="display:inline-flex;align-items:center;gap:6px;padding:8px 16px;background:rgba(139,92,246,0.15);border:1px solid rgba(139,92,246,0.3);border-radius:8px;color:#c4b5fd;text-decoration:none;font-size:0.85rem;transition:all 0.2s"
+                            onmouseover="this.style.background='rgba(139,92,246,0.3)'"
+                            onmouseout="this.style.background='rgba(139,92,246,0.15)'">
+                            🔒 _self (mặc định) — Mở cùng tab
+                        </a>
+                        <a href="https://www.google.com" target="_blank" rel="noopener noreferrer"
+                            style="display:inline-flex;align-items:center;gap:6px;padding:8px 16px;background:rgba(56,189,248,0.15);border:1px solid rgba(56,189,248,0.4);border-radius:8px;color:#7dd3fc;text-decoration:none;font-size:0.85rem;transition:all 0.2s"
+                            onmouseover="this.style.background='rgba(56,189,248,0.3)'"
+                            onmouseout="this.style.background='rgba(56,189,248,0.15)'">
+                            🔓 _blank — Mở tab mới ↗
+                        </a>
+                        <span
+                            style="display:inline-flex;align-items:center;gap:6px;padding:8px 16px;background:rgba(244,114,182,0.12);border:1px solid rgba(244,114,182,0.3);border-radius:8px;color:#f9a8d4;font-size:0.85rem">
+                            👆 _parent — Mở ở frame cha (iframe)
+                        </span>
+                        <span
+                            style="display:inline-flex;align-items:center;gap:6px;padding:8px 16px;background:rgba(251,191,36,0.12);border:1px solid rgba(251,191,36,0.3);border-radius:8px;color:#fcd34d;font-size:0.85rem">
+                            🔝 _top — Thoát tất cả iframe, mở full trang
+                        </span>
+                    </div>
+                    <!-- Giải thích _parent / _top bằng sơ đồ -->
+                    <div
+                        style="background:rgba(244,114,182,0.06);border:1px solid rgba(244,114,182,0.15);border-radius:8px;padding:12px 14px;margin-bottom:16px;font-size:0.8rem;font-family:'Fira Code',monospace;color:#e2e8f0;line-height:1.8">
+                        <p style="color:#f9a8d4;font-weight:600;margin-bottom:6px;font-family:'Inter',sans-serif">📐 Khi
+                            nào dùng _parent / _top? → Khi trang nằm trong iframe!</p>
+                        <pre style="margin:0;color:#cbd5e1">┌─ Trang chính (top) ──────────────────┐
+│                                      │
+│  ┌─ iframe cha (parent) ──────────┐  │
+│  │                                │  │
+│  │  ┌─ iframe con (trang bạn) ─┐  │  │
+│  │  │                          │  │  │
+│  │  │  <span style="color:#7dd3fc">_self</span>   → mở ở đây    │  │  │
+│  │  │  <span style="color:#f9a8d4">_parent</span> → mở ở cha ──┼──┘  │
+│  │  │  <span style="color:#fcd34d">_top</span>    → mở full ───┼─────┘
+│  │  │  <span style="color:#86efac">_blank</span>  → tab mới     │  │  │
+│  │  └──────────────────────────┘  │  │
+│  └────────────────────────────────┘  │
+└──────────────────────────────────────┘</pre>
+                    </div>
+
+                    <p class="demo-label">⬇️ download — Tải file thay vì mở</p>
+                    <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px">
+                        <a href="cheatsheet.css" download
+                            style="display:inline-flex;align-items:center;gap:6px;padding:8px 16px;background:rgba(74,222,128,0.15);border:1px solid rgba(74,222,128,0.4);border-radius:8px;color:#86efac;text-decoration:none;font-size:0.85rem;transition:all 0.2s"
+                            onmouseover="this.style.background='rgba(74,222,128,0.3)'"
+                            onmouseout="this.style.background='rgba(74,222,128,0.15)'">
+                            📥 download — Tải file CSS (click thử!)
+                        </a>
+                        <a href="cheatsheet.css" download="my-style.css"
+                            style="display:inline-flex;align-items:center;gap:6px;padding:8px 16px;background:rgba(74,222,128,0.15);border:1px solid rgba(74,222,128,0.4);border-radius:8px;color:#86efac;text-decoration:none;font-size:0.85rem;transition:all 0.2s"
+                            onmouseover="this.style.background='rgba(74,222,128,0.3)'"
+                            onmouseout="this.style.background='rgba(74,222,128,0.15)'">
+                            📥 download="my-style.css" — Đổi tên khi tải
+                        </a>
+                    </div>
+
+                    <!-- So sánh trực quan -->
+                    <div
+                        style="background:rgba(139,92,246,0.06);border:1px solid rgba(139,92,246,0.15);border-radius:10px;padding:14px;margin-top:8px">
+                        <p style="color:#c084fc;font-weight:600;font-size:0.85rem;margin-bottom:8px">📋 So sánh nhanh:
+                        </p>
+                        <table style="width:100%;border-collapse:collapse;font-size:0.8rem">
+                            <tr style="border-bottom:1px solid rgba(255,255,255,0.06)">
+                                <td style="padding:6px 10px;color:#a78bfa;font-weight:600;white-space:nowrap">href="URL"
+                                </td>
+                                <td style="padding:6px 10px;color:#e2e8f0">→ Mở link ở <strong>cùng tab</strong> (mặc
+                                    định)</td>
+                            </tr>
+                            <tr style="border-bottom:1px solid rgba(255,255,255,0.06)">
+                                <td style="padding:6px 10px;color:#a78bfa;font-weight:600;white-space:nowrap">href="#id"
+                                </td>
+                                <td style="padding:6px 10px;color:#e2e8f0">→ <strong>Cuộn đến</strong> phần tử có id
+                                    tương ứng</td>
+                            </tr>
+                            <tr style="border-bottom:1px solid rgba(255,255,255,0.06)">
+                                <td style="padding:6px 10px;color:#a78bfa;font-weight:600;white-space:nowrap">
+                                    href="mailto:"</td>
+                                <td style="padding:6px 10px;color:#e2e8f0">→ Mở ứng dụng <strong>gửi email</strong></td>
+                            </tr>
+                            <tr style="border-bottom:1px solid rgba(255,255,255,0.06)">
+                                <td style="padding:6px 10px;color:#a78bfa;font-weight:600;white-space:nowrap">
+                                    href="tel:"</td>
+                                <td style="padding:6px 10px;color:#e2e8f0">→ Mở ứng dụng <strong>gọi điện</strong>
+                                    (mobile)</td>
+                            </tr>
+                            <tr style="border-bottom:1px solid rgba(255,255,255,0.06)">
+                                <td style="padding:6px 10px;color:#a78bfa;font-weight:600;white-space:nowrap">
+                                    target="_self"</td>
+                                <td style="padding:6px 10px;color:#e2e8f0">→ Mở ở <strong>cùng tab</strong> (mặc định)
+                                </td>
+                            </tr>
+                            <tr style="border-bottom:1px solid rgba(255,255,255,0.06)">
+                                <td style="padding:6px 10px;color:#a78bfa;font-weight:600;white-space:nowrap">
+                                    target="_blank"</td>
+                                <td style="padding:6px 10px;color:#e2e8f0">→ Mở ở <strong>tab mới</strong> (luôn thêm
+                                    rel="noopener")</td>
+                            </tr>
+                            <tr style="border-bottom:1px solid rgba(255,255,255,0.06)">
+                                <td style="padding:6px 10px;color:#a78bfa;font-weight:600;white-space:nowrap">
+                                    target="_parent"</td>
+                                <td style="padding:6px 10px;color:#e2e8f0">→ Mở ở <strong>frame cha</strong> (khi trong
+                                    iframe)</td>
+                            </tr>
+                            <tr style="border-bottom:1px solid rgba(255,255,255,0.06)">
+                                <td style="padding:6px 10px;color:#a78bfa;font-weight:600;white-space:nowrap">
+                                    target="_top"</td>
+                                <td style="padding:6px 10px;color:#e2e8f0">→ Thoát <strong>tất cả iframe</strong>, mở
+                                    full trang ngoài cùng</td>
+                            </tr>
+                            <tr style="border-bottom:1px solid rgba(255,255,255,0.06)">
+                                <td style="padding:6px 10px;color:#a78bfa;font-weight:600;white-space:nowrap">
+                                    rel="noopener"</td>
+                                <td style="padding:6px 10px;color:#e2e8f0">→ <strong>Bảo mật:</strong> tab mới không
+                                    truy cập được window.opener</td>
+                            </tr>
+                            <tr>
+                                <td style="padding:6px 10px;color:#a78bfa;font-weight:600;white-space:nowrap">download
+                                </td>
+                                <td style="padding:6px 10px;color:#e2e8f0">→ <strong>Tải file</strong> thay vì mở trong
+                                    trình duyệt</td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+
+                <h3>📌 Thẻ &lt;img&gt; — Hình ảnh</h3>
+                <div class="code-block">
+                    <pre><code><span class="cm">// Cơ bản</span>
+&lt;img src="photo.jpg" alt="Mô tả ảnh"&gt;
+
+<span class="cm">// Có kích thước</span>
+&lt;img src="photo.jpg" alt="Mô tả" width="300" height="200"&gt;
+
+<span class="cm">// Lazy loading (tối ưu hiệu năng)</span>
+&lt;img src="photo.jpg" alt="Mô tả" loading="lazy"&gt;
+
+<span class="cm">// Ảnh kèm caption</span>
+&lt;figure&gt;
+    &lt;img src="photo.jpg" alt="Mô tả"&gt;
+    &lt;figcaption&gt;Chú thích ảnh&lt;/figcaption&gt;
+&lt;/figure&gt;</code></pre>
+                </div>
+                <table class="ref-table compact">
+                    <thead>
+                        <tr>
+                            <th>Thuộc tính</th>
+                            <th>Công dụng</th>
+                            <th>Ghi chú</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>src</code></td>
+                            <td>Đường dẫn ảnh</td>
+                            <td>Bắt buộc</td>
+                        </tr>
+                        <tr>
+                            <td><code>alt</code></td>
+                            <td>Mô tả khi ảnh lỗi (SEO + accessibility)</td>
+                            <td>Bắt buộc</td>
+                        </tr>
+                        <tr>
+                            <td><code>width/height</code></td>
+                            <td>Kích thước ảnh (px)</td>
+                            <td>Tránh layout shift</td>
+                        </tr>
+                        <tr>
+                            <td><code>loading</code></td>
+                            <td>"lazy" = tải khi cuộn đến</td>
+                            <td>Tối ưu performance</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- ====== 4. DANH SÁCH ====== -->
+            <section id="sec-list" class="card">
+                <h2>4. 📝 Danh Sách</h2>
+                <p class="desc">Tạo danh sách có thứ tự, không thứ tự, và danh sách mô tả.</p>
+                <div class="code-block">
+                    <pre><code><span class="cm">// Không thứ tự (bullet)</span>
+&lt;ul&gt;
+    &lt;li&gt;Mục 1&lt;/li&gt;
+    &lt;li&gt;Mục 2&lt;/li&gt;
+&lt;/ul&gt;
+
+<span class="cm">// Có thứ tự (1, 2, 3...)</span>
+&lt;ol&gt;
+    &lt;li&gt;Bước 1&lt;/li&gt;
+    &lt;li&gt;Bước 2&lt;/li&gt;
+&lt;/ol&gt;
+
+<span class="cm">// Bắt đầu từ số 5, kiểu a, b, c</span>
+&lt;ol start="5" type="a"&gt;
+    &lt;li&gt;Mục e&lt;/li&gt;
+&lt;/ol&gt;
+
+<span class="cm">// Danh sách mô tả</span>
+&lt;dl&gt;
+    &lt;dt&gt;HTML&lt;/dt&gt;
+    &lt;dd&gt;Ngôn ngữ đánh dấu siêu văn bản&lt;/dd&gt;
+    &lt;dt&gt;CSS&lt;/dt&gt;
+    &lt;dd&gt;Ngôn ngữ tạo kiểu&lt;/dd&gt;
+&lt;/dl&gt;
+
+<span class="cm">// Danh sách lồng nhau</span>
+&lt;ul&gt;
+    &lt;li&gt;Frontend
+        &lt;ul&gt;
+            &lt;li&gt;HTML&lt;/li&gt;
+            &lt;li&gt;CSS&lt;/li&gt;
+        &lt;/ul&gt;
+    &lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+                </div>
+                <div class="demo-area">
+                    <div style="display:flex;gap:40px;flex-wrap:wrap">
+                        <div>
+                            <p class="demo-label">ul (không thứ tự)</p>
+                            <ul style="color:#e2e8f0;padding-left:20px">
+                                <li>HTML</li>
+                                <li>CSS</li>
+                                <li>JavaScript</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <p class="demo-label">ol (có thứ tự)</p>
+                            <ol style="color:#e2e8f0;padding-left:20px">
+                                <li>Học HTML</li>
+                                <li>Học CSS</li>
+                                <li>Học JS</li>
+                            </ol>
+                        </div>
+                        <div>
+                            <p class="demo-label">dl (mô tả)</p>
+                            <dl style="color:#e2e8f0">
+                                <dt style="font-weight:700;color:#a78bfa">HTML</dt>
+                                <dd style="margin-left:20px;margin-bottom:8px">HyperText Markup Language</dd>
+                                <dt style="font-weight:700;color:#a78bfa">CSS</dt>
+                                <dd style="margin-left:20px">Cascading Style Sheets</dd>
+                            </dl>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ====== 5. BẢNG ====== -->
+            <section id="sec-table" class="card">
+                <h2>5. 📊 Bảng (Table)</h2>
+                <p class="desc">Hiển thị dữ liệu dạng hàng và cột.</p>
+                <div class="code-block">
+                    <pre><code>&lt;table&gt;
+    &lt;thead&gt;               <span class="cm">// Phần header</span>
+        &lt;tr&gt;               <span class="cm">// Hàng (table row)</span>
+            &lt;th&gt;Tên&lt;/th&gt;  <span class="cm">// Ô header (đậm, căn giữa)</span>
+            &lt;th&gt;Tuổi&lt;/th&gt;
+        &lt;/tr&gt;
+    &lt;/thead&gt;
+    &lt;tbody&gt;               <span class="cm">// Phần body</span>
+        &lt;tr&gt;
+            &lt;td&gt;An&lt;/td&gt;   <span class="cm">// Ô dữ liệu (table data)</span>
+            &lt;td&gt;20&lt;/td&gt;
+        &lt;/tr&gt;
+    &lt;/tbody&gt;
+    &lt;tfoot&gt;               <span class="cm">// Phần footer (tuỳ chọn)</span>
+        &lt;tr&gt;
+            &lt;td colspan="2"&gt;Tổng: 1&lt;/td&gt; <span class="cm">// Gộp 2 cột</span>
+        &lt;/tr&gt;
+    &lt;/tfoot&gt;
+&lt;/table&gt;</code></pre>
+                </div>
+                <table class="ref-table compact">
+                    <thead>
+                        <tr>
+                            <th>Thẻ</th>
+                            <th>Công dụng</th>
+                            <th>Ghi chú</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>&lt;table&gt;</code></td>
+                            <td>Bao bọc bảng</td>
+                            <td>Container chính</td>
+                        </tr>
+                        <tr>
+                            <td><code>&lt;thead&gt;</code></td>
+                            <td>Nhóm hàng header</td>
+                            <td>Semantic, SEO tốt</td>
+                        </tr>
+                        <tr>
+                            <td><code>&lt;tbody&gt;</code></td>
+                            <td>Nhóm hàng dữ liệu</td>
+                            <td>Tách biệt header/data</td>
+                        </tr>
+                        <tr>
+                            <td><code>&lt;tfoot&gt;</code></td>
+                            <td>Nhóm hàng footer</td>
+                            <td>Tổng kết, ghi chú</td>
+                        </tr>
+                        <tr>
+                            <td><code>&lt;tr&gt;</code></td>
+                            <td>Một hàng</td>
+                            <td>Table Row</td>
+                        </tr>
+                        <tr>
+                            <td><code>&lt;th&gt;</code></td>
+                            <td>Ô header (đậm)</td>
+                            <td>Table Header</td>
+                        </tr>
+                        <tr>
+                            <td><code>&lt;td&gt;</code></td>
+                            <td>Ô dữ liệu</td>
+                            <td>Table Data</td>
+                        </tr>
+                        <tr>
+                            <td><code>colspan</code></td>
+                            <td>Gộp nhiều cột</td>
+                            <td>colspan="2" = 2 cột</td>
+                        </tr>
+                        <tr>
+                            <td><code>rowspan</code></td>
+                            <td>Gộp nhiều hàng</td>
+                            <td>rowspan="3" = 3 hàng</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <!-- DEMO: Bảng trực quan -->
+                <h3>🔍 Demo: Bảng thực tế (có colspan & rowspan)</h3>
+                <div class="demo-area">
+                    <table style="width:100%;border-collapse:collapse;font-size:0.85rem;color:#e2e8f0">
+                        <thead>
+                            <tr>
+                                <th
+                                    style="padding:10px;background:rgba(139,92,246,0.2);border:1px solid rgba(139,92,246,0.3);color:#c4b5fd;text-align:left">
+                                    Tên</th>
+                                <th
+                                    style="padding:10px;background:rgba(139,92,246,0.2);border:1px solid rgba(139,92,246,0.3);color:#c4b5fd;text-align:left">
+                                    Lớp</th>
+                                <th style="padding:10px;background:rgba(139,92,246,0.2);border:1px solid rgba(139,92,246,0.3);color:#c4b5fd;text-align:center"
+                                    colspan="2">Điểm (colspan=2)</th>
+                            </tr>
+                            <tr>
+                                <th
+                                    style="padding:6px 10px;background:rgba(139,92,246,0.1);border:1px solid rgba(139,92,246,0.2);color:#a78bfa;font-size:0.78rem">
+                                </th>
+                                <th
+                                    style="padding:6px 10px;background:rgba(139,92,246,0.1);border:1px solid rgba(139,92,246,0.2);color:#a78bfa;font-size:0.78rem">
+                                </th>
+                                <th
+                                    style="padding:6px 10px;background:rgba(139,92,246,0.1);border:1px solid rgba(139,92,246,0.2);color:#a78bfa;font-size:0.78rem">
+                                    Toán</th>
+                                <th
+                                    style="padding:6px 10px;background:rgba(139,92,246,0.1);border:1px solid rgba(139,92,246,0.2);color:#a78bfa;font-size:0.78rem">
+                                    Lý</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td style="padding:8px 10px;border:1px solid rgba(255,255,255,0.08)" rowspan="2">An
+                                    <span style="font-size:0.7rem;color:#f9a8d4">(rowspan=2)</span>
+                                </td>
+                                <td style="padding:8px 10px;border:1px solid rgba(255,255,255,0.08)">12A1</td>
+                                <td
+                                    style="padding:8px 10px;border:1px solid rgba(255,255,255,0.08);text-align:center;color:#86efac">
+                                    9</td>
+                                <td
+                                    style="padding:8px 10px;border:1px solid rgba(255,255,255,0.08);text-align:center;color:#86efac">
+                                    8</td>
+                            </tr>
+                            <tr>
+                                <td style="padding:8px 10px;border:1px solid rgba(255,255,255,0.08)">12A2</td>
+                                <td
+                                    style="padding:8px 10px;border:1px solid rgba(255,255,255,0.08);text-align:center;color:#fbbf24">
+                                    7</td>
+                                <td
+                                    style="padding:8px 10px;border:1px solid rgba(255,255,255,0.08);text-align:center;color:#fbbf24">
+                                    8.5</td>
+                            </tr>
+                            <tr>
+                                <td style="padding:8px 10px;border:1px solid rgba(255,255,255,0.08)">Bình</td>
+                                <td style="padding:8px 10px;border:1px solid rgba(255,255,255,0.08)">12A1</td>
+                                <td
+                                    style="padding:8px 10px;border:1px solid rgba(255,255,255,0.08);text-align:center;color:#86efac">
+                                    10</td>
+                                <td
+                                    style="padding:8px 10px;border:1px solid rgba(255,255,255,0.08);text-align:center;color:#86efac">
+                                    9</td>
+                            </tr>
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <td style="padding:8px 10px;border:1px solid rgba(255,255,255,0.08);font-weight:600;color:#a78bfa"
+                                    colspan="2">Tổng: 2 HS</td>
+                                <td style="padding:8px 10px;border:1px solid rgba(255,255,255,0.08);text-align:center;font-weight:600;color:#c084fc"
+                                    colspan="2">colspan=2 gộp ô</td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </section>
+
+            <!-- ====== 6. FORM ====== -->
+            <section id="sec-form" class="card">
+                <h2>6. 📝 Form (Biểu mẫu)</h2>
+                <p class="desc">Thu thập dữ liệu từ người dùng: đăng nhập, đăng ký, tìm kiếm, liên hệ...</p>
+                <div class="code-block">
+                    <pre><code>&lt;form action="/submit" method="POST"&gt;
+    <span class="cm">// Label + Input text</span>
+    &lt;label for="name"&gt;Họ tên:&lt;/label&gt;
+    &lt;input type="text" id="name" name="name"
+           placeholder="Nhập họ tên" required&gt;
+
+    <span class="cm">// Email</span>
+    &lt;input type="email" name="email"
+           placeholder="abc@mail.com"&gt;
+
+    <span class="cm">// Password</span>
+    &lt;input type="password" name="pass"
+           minlength="6"&gt;
+
+    <span class="cm">// Textarea</span>
+    &lt;textarea name="msg" rows="4"
+              cols="50"&gt;&lt;/textarea&gt;
+
+    <span class="cm">// Select dropdown</span>
+    &lt;select name="city"&gt;
+        &lt;option value=""&gt;-- Chọn --&lt;/option&gt;
+        &lt;option value="hn"&gt;Hà Nội&lt;/option&gt;
+        &lt;option value="hcm"&gt;TP.HCM&lt;/option&gt;
+    &lt;/select&gt;
+
+    <span class="cm">// Radio</span>
+    &lt;input type="radio" name="gender"
+           value="male" id="m"&gt;
+    &lt;label for="m"&gt;Nam&lt;/label&gt;
+
+    <span class="cm">// Checkbox</span>
+    &lt;input type="checkbox" name="agree"
+           id="agree"&gt;
+    &lt;label for="agree"&gt;Đồng ý&lt;/label&gt;
+
+    <span class="cm">// Nút gửi</span>
+    &lt;button type="submit"&gt;Gửi&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+                </div>
+
+                <h3>📌 Các type của &lt;input&gt;</h3>
+                <table class="ref-table compact">
+                    <thead>
+                        <tr>
+                            <th>Type</th>
+                            <th>Hiển thị</th>
+                            <th>Dùng khi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>text</code></td>
+                            <td>Ô nhập text 1 dòng</td>
+                            <td>Họ tên, địa chỉ</td>
+                        </tr>
+                        <tr>
+                            <td><code>password</code></td>
+                            <td>Ô nhập ẩn ký tự</td>
+                            <td>Mật khẩu</td>
+                        </tr>
+                        <tr>
+                            <td><code>email</code></td>
+                            <td>Ô nhập email (validate)</td>
+                            <td>Email, có @ check</td>
+                        </tr>
+                        <tr>
+                            <td><code>number</code></td>
+                            <td>Ô nhập số + nút +-</td>
+                            <td>Tuổi, số lượng</td>
+                        </tr>
+                        <tr>
+                            <td><code>tel</code></td>
+                            <td>Ô nhập số điện thoại</td>
+                            <td>SĐT (mobile keyboard)</td>
+                        </tr>
+                        <tr>
+                            <td><code>url</code></td>
+                            <td>Ô nhập URL (validate)</td>
+                            <td>Website</td>
+                        </tr>
+                        <tr>
+                            <td><code>date</code></td>
+                            <td>Bộ chọn ngày</td>
+                            <td>Ngày sinh, deadline</td>
+                        </tr>
+                        <tr>
+                            <td><code>time</code></td>
+                            <td>Bộ chọn giờ</td>
+                            <td>Giờ hẹn</td>
+                        </tr>
+                        <tr>
+                            <td><code>color</code></td>
+                            <td>Bộ chọn màu</td>
+                            <td>Chọn màu yêu thích</td>
+                        </tr>
+                        <tr>
+                            <td><code>range</code></td>
+                            <td>Thanh kéo slider</td>
+                            <td>Âm lượng, giá</td>
+                        </tr>
+                        <tr>
+                            <td><code>file</code></td>
+                            <td>Nút chọn file</td>
+                            <td>Upload ảnh, tài liệu</td>
+                        </tr>
+                        <tr>
+                            <td><code>checkbox</code></td>
+                            <td>Ô tick ☑</td>
+                            <td>Chọn nhiều (sở thích)</td>
+                        </tr>
+                        <tr>
+                            <td><code>radio</code></td>
+                            <td>Nút tròn ◉</td>
+                            <td>Chọn 1 (giới tính)</td>
+                        </tr>
+                        <tr>
+                            <td><code>hidden</code></td>
+                            <td>Ẩn (không hiện)</td>
+                            <td>Gửi data ẩn (token)</td>
+                        </tr>
+                        <tr>
+                            <td><code>submit</code></td>
+                            <td>Nút gửi form</td>
+                            <td>Submit</td>
+                        </tr>
+                        <tr>
+                            <td><code>reset</code></td>
+                            <td>Nút xoá form</td>
+                            <td>Reset tất cả input</td>
+                        </tr>
+                        <tr>
+                            <td><code>search</code></td>
+                            <td>Ô tìm kiếm (có nút x)</td>
+                            <td>Thanh search</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>📌 Thuộc tính Form quan trọng</h3>
+                <table class="ref-table compact">
+                    <thead>
+                        <tr>
+                            <th>Thuộc tính</th>
+                            <th>Dùng cho</th>
+                            <th>Công dụng</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>action</code></td>
+                            <td>form</td>
+                            <td>URL gửi dữ liệu đến</td>
+                        </tr>
+                        <tr>
+                            <td><code>method</code></td>
+                            <td>form</td>
+                            <td>GET (URL) / POST (ẩn)</td>
+                        </tr>
+                        <tr>
+                            <td><code>name</code></td>
+                            <td>input/select</td>
+                            <td>Tên field khi gửi data</td>
+                        </tr>
+                        <tr>
+                            <td><code>value</code></td>
+                            <td>input/option</td>
+                            <td>Giá trị mặc định/gửi đi</td>
+                        </tr>
+                        <tr>
+                            <td><code>placeholder</code></td>
+                            <td>input/textarea</td>
+                            <td>Text gợi ý (mờ)</td>
+                        </tr>
+                        <tr>
+                            <td><code>required</code></td>
+                            <td>input/select</td>
+                            <td>Bắt buộc điền</td>
+                        </tr>
+                        <tr>
+                            <td><code>disabled</code></td>
+                            <td>mọi thẻ</td>
+                            <td>Vô hiệu hoá</td>
+                        </tr>
+                        <tr>
+                            <td><code>readonly</code></td>
+                            <td>input/textarea</td>
+                            <td>Chỉ đọc, không sửa</td>
+                        </tr>
+                        <tr>
+                            <td><code>min / max</code></td>
+                            <td>number/date/range</td>
+                            <td>Giá trị tối thiểu / tối đa</td>
+                        </tr>
+                        <tr>
+                            <td><code>minlength / maxlength</code></td>
+                            <td>text/password</td>
+                            <td>Độ dài ký tự min/max</td>
+                        </tr>
+                        <tr>
+                            <td><code>pattern</code></td>
+                            <td>input</td>
+                            <td>Regex validate</td>
+                        </tr>
+                        <tr>
+                            <td><code>autocomplete</code></td>
+                            <td>form/input</td>
+                            <td>Tự động điền (on/off)</td>
+                        </tr>
+                        <tr>
+                            <td><code>autofocus</code></td>
+                            <td>input</td>
+                            <td>Tự động focus khi load</td>
+                        </tr>
+                        <tr>
+                            <td><code>multiple</code></td>
+                            <td>file/select</td>
+                            <td>Chọn nhiều file/option</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <!-- DEMO: Form thực tế -->
+                <h3>🔍 Demo: Form input types (tương tác thử!)</h3>
+                <div class="demo-area">
+                    <form onsubmit="event.preventDefault();alert('Form submitted! (demo)')"
+                        style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+                        <div>
+                            <label style="color:#a78bfa;font-size:0.78rem;font-weight:600">text</label><br>
+                            <input type="text" placeholder="Họ tên"
+                                style="width:100%;padding:6px 10px;background:rgba(255,255,255,0.06);border:1px solid rgba(139,92,246,0.3);border-radius:6px;color:#e2e8f0;font-size:0.85rem">
+                        </div>
+                        <div>
+                            <label style="color:#a78bfa;font-size:0.78rem;font-weight:600">email</label><br>
+                            <input type="email" placeholder="abc@mail.com"
+                                style="width:100%;padding:6px 10px;background:rgba(255,255,255,0.06);border:1px solid rgba(139,92,246,0.3);border-radius:6px;color:#e2e8f0;font-size:0.85rem">
+                        </div>
+                        <div>
+                            <label style="color:#a78bfa;font-size:0.78rem;font-weight:600">password</label><br>
+                            <input type="password" placeholder="Mật khẩu"
+                                style="width:100%;padding:6px 10px;background:rgba(255,255,255,0.06);border:1px solid rgba(139,92,246,0.3);border-radius:6px;color:#e2e8f0;font-size:0.85rem">
+                        </div>
+                        <div>
+                            <label style="color:#a78bfa;font-size:0.78rem;font-weight:600">number</label><br>
+                            <input type="number" value="25" min="0" max="100"
+                                style="width:100%;padding:6px 10px;background:rgba(255,255,255,0.06);border:1px solid rgba(139,92,246,0.3);border-radius:6px;color:#e2e8f0;font-size:0.85rem">
+                        </div>
+                        <div>
+                            <label style="color:#a78bfa;font-size:0.78rem;font-weight:600">date</label><br>
+                            <input type="date"
+                                style="width:100%;padding:6px 10px;background:rgba(255,255,255,0.06);border:1px solid rgba(139,92,246,0.3);border-radius:6px;color:#e2e8f0;font-size:0.85rem">
+                        </div>
+                        <div>
+                            <label style="color:#a78bfa;font-size:0.78rem;font-weight:600">color</label><br>
+                            <input type="color" value="#8b5cf6"
+                                style="width:50px;height:34px;border:none;border-radius:6px;cursor:pointer">
+                        </div>
+                        <div style="grid-column:1/-1">
+                            <label style="color:#a78bfa;font-size:0.78rem;font-weight:600">range</label><br>
+                            <input type="range" min="0" max="100" value="60" style="width:100%;accent-color:#8b5cf6">
+                        </div>
+                        <div>
+                            <label style="color:#a78bfa;font-size:0.78rem;font-weight:600">select</label><br>
+                            <select
+                                style="width:100%;padding:6px 10px;background:rgba(255,255,255,0.06);border:1px solid rgba(139,92,246,0.3);border-radius:6px;color:#e2e8f0;font-size:0.85rem">
+                                <option>-- Chọn --</option>
+                                <option>Hà Nội</option>
+                                <option>TP.HCM</option>
+                                <option>Đà Nẵng</option>
+                            </select>
+                        </div>
+                        <div style="display:flex;align-items:end;gap:16px">
+                            <div>
+                                <label style="color:#a78bfa;font-size:0.78rem;font-weight:600">radio</label><br>
+                                <input type="radio" name="g" id="dm" checked><label for="dm"
+                                    style="color:#e2e8f0;font-size:0.85rem"> Nam</label>
+                                <input type="radio" name="g" id="df"><label for="df"
+                                    style="color:#e2e8f0;font-size:0.85rem"> Nữ</label>
+                            </div>
+                            <div>
+                                <label style="color:#a78bfa;font-size:0.78rem;font-weight:600">checkbox</label><br>
+                                <input type="checkbox" id="dc" checked><label for="dc"
+                                    style="color:#e2e8f0;font-size:0.85rem"> Đồng ý</label>
+                            </div>
+                        </div>
+                        <div style="grid-column:1/-1">
+                            <label style="color:#a78bfa;font-size:0.78rem;font-weight:600">textarea</label><br>
+                            <textarea rows="2" placeholder="Nhập nội dung..."
+                                style="width:100%;padding:6px 10px;background:rgba(255,255,255,0.06);border:1px solid rgba(139,92,246,0.3);border-radius:6px;color:#e2e8f0;font-size:0.85rem;resize:vertical"></textarea>
+                        </div>
+                        <div style="grid-column:1/-1;display:flex;gap:10px">
+                            <button type="submit"
+                                style="padding:8px 20px;background:rgba(139,92,246,0.3);border:1px solid rgba(139,92,246,0.5);border-radius:6px;color:#c4b5fd;cursor:pointer;font-size:0.85rem">Submit</button>
+                            <button type="reset"
+                                style="padding:8px 20px;background:rgba(248,113,113,0.15);border:1px solid rgba(248,113,113,0.4);border-radius:6px;color:#fca5a5;cursor:pointer;font-size:0.85rem">Reset</button>
+                            <input type="file" style="color:#94a3b8;font-size:0.8rem">
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <!-- ====== 7. SEMANTIC ====== -->
+            <section id="sec-semantic" class="card">
+                <h2>7. 🏛️ Thẻ Semantic (Ngữ nghĩa)</h2>
+                <p class="desc">Thẻ có ý nghĩa rõ ràng, giúp trình duyệt & SEO hiểu cấu trúc trang. <strong>Luôn ưu tiên
+                        dùng thay cho &lt;div&gt;!</strong></p>
+                <div class="code-block">
+                    <pre><code>&lt;header&gt;  Logo, navigation chính       &lt;/header&gt;
+&lt;nav&gt;     Menu điều hướng               &lt;/nav&gt;
+&lt;main&gt;    Nội dung chính (1 lần/trang)  &lt;/main&gt;
+&lt;section&gt; Phân đoạn nội dung chung      &lt;/section&gt;
+&lt;article&gt; Nội dung độc lập (bài viết)   &lt;/article&gt;
+&lt;aside&gt;   Sidebar, nội dung phụ         &lt;/aside&gt;
+&lt;footer&gt;  Chân trang, bản quyền         &lt;/footer&gt;</code></pre>
+                </div>
+                <div class="layout-demo">
+                    <div class="ld-header">header</div>
+                    <div class="ld-nav">nav</div>
+                    <div class="ld-body">
+                        <div class="ld-main">
+                            <div class="ld-section">section
+                                <div class="ld-article">article</div>
+                            </div>
+                        </div>
+                        <div class="ld-aside">aside</div>
+                    </div>
+                    <div class="ld-footer">footer</div>
+                </div>
+                <table class="ref-table compact">
+                    <thead>
+                        <tr>
+                            <th>Thẻ</th>
+                            <th>Khi nào dùng</th>
+                            <th>Thay thế cho</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>&lt;header&gt;</code></td>
+                            <td>Đầu trang hoặc đầu section</td>
+                            <td>&lt;div class="header"&gt;</td>
+                        </tr>
+                        <tr>
+                            <td><code>&lt;nav&gt;</code></td>
+                            <td>Menu, breadcrumb, sidebar nav</td>
+                            <td>&lt;div class="nav"&gt;</td>
+                        </tr>
+                        <tr>
+                            <td><code>&lt;main&gt;</code></td>
+                            <td>Nội dung chính duy nhất</td>
+                            <td>&lt;div class="main"&gt;</td>
+                        </tr>
+                        <tr>
+                            <td><code>&lt;section&gt;</code></td>
+                            <td>Nhóm nội dung có chung chủ đề</td>
+                            <td>&lt;div class="section"&gt;</td>
+                        </tr>
+                        <tr>
+                            <td><code>&lt;article&gt;</code></td>
+                            <td>Bài viết, comment, card (độc lập)</td>
+                            <td>&lt;div class="post"&gt;</td>
+                        </tr>
+                        <tr>
+                            <td><code>&lt;aside&gt;</code></td>
+                            <td>Sidebar, quảng cáo, widget</td>
+                            <td>&lt;div class="sidebar"&gt;</td>
+                        </tr>
+                        <tr>
+                            <td><code>&lt;footer&gt;</code></td>
+                            <td>Chân trang, bản quyền, liên hệ</td>
+                            <td>&lt;div class="footer"&gt;</td>
+                        </tr>
+                        <tr>
+                            <td><code>&lt;figure&gt;</code></td>
+                            <td>Ảnh/biểu đồ kèm caption</td>
+                            <td>&lt;div class="image"&gt;</td>
+                        </tr>
+                        <tr>
+                            <td><code>&lt;details&gt;</code></td>
+                            <td>Nội dung ẩn/hiện (accordion)</td>
+                            <td>JS toggle</td>
+                        </tr>
+                        <tr>
+                            <td><code>&lt;summary&gt;</code></td>
+                            <td>Tiêu đề của &lt;details&gt;</td>
+                            <td>Button toggle</td>
+                        </tr>
+                        <tr>
+                            <td><code>&lt;time&gt;</code></td>
+                            <td>Ngày giờ (datetime attribute)</td>
+                            <td>&lt;span&gt;</td>
+                        </tr>
+                        <tr>
+                            <td><code>&lt;address&gt;</code></td>
+                            <td>Thông tin liên hệ</td>
+                            <td>&lt;p&gt;</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="demo-area">
+                    <p class="demo-label">Demo: &lt;details&gt; + &lt;summary&gt;</p>
+                    <details
+                        style="color:#e2e8f0;background:rgba(139,92,246,0.1);padding:12px;border-radius:8px;border:1px solid rgba(139,92,246,0.3)">
+                        <summary style="cursor:pointer;font-weight:600;color:#a78bfa">Click để xem thêm ▾</summary>
+                        <p style="margin-top:10px">Đây là nội dung ẩn, chỉ hiện khi click! Không cần JavaScript.</p>
+                    </details>
+                </div>
+            </section>
+
+            <!-- ====== 8. MEDIA ====== -->
+            <section id="sec-media" class="card">
+                <h2>8. 🎬 Media (Audio & Video)</h2>
+                <p class="desc">Nhúng âm thanh và video trực tiếp vào trang web.</p>
+                <div class="code-block">
+                    <pre><code><span class="cm">// Video</span>
+&lt;video src="video.mp4" controls
+       width="640" height="360"
+       poster="thumb.jpg"
+       autoplay muted loop&gt;
+    Trình duyệt không hỗ trợ video.
+&lt;/video&gt;
+
+<span class="cm">// Video nhiều nguồn (fallback)</span>
+&lt;video controls&gt;
+    &lt;source src="video.mp4" type="video/mp4"&gt;
+    &lt;source src="video.webm" type="video/webm"&gt;
+&lt;/video&gt;
+
+<span class="cm">// Audio</span>
+&lt;audio src="song.mp3" controls&gt;
+    Trình duyệt không hỗ trợ audio.
+&lt;/audio&gt;
+
+<span class="cm">// Nhúng YouTube / bên ngoài</span>
+&lt;iframe src="https://youtube.com/embed/xxx"
+        width="560" height="315"
+        allowfullscreen&gt;&lt;/iframe&gt;</code></pre>
+                </div>
+                <table class="ref-table compact">
+                    <thead>
+                        <tr>
+                            <th>Thuộc tính</th>
+                            <th>Dùng cho</th>
+                            <th>Công dụng</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>controls</code></td>
+                            <td>video/audio</td>
+                            <td>Hiện nút play/pause/volume</td>
+                        </tr>
+                        <tr>
+                            <td><code>autoplay</code></td>
+                            <td>video/audio</td>
+                            <td>Tự phát (cần muted)</td>
+                        </tr>
+                        <tr>
+                            <td><code>muted</code></td>
+                            <td>video/audio</td>
+                            <td>Tắt tiếng mặc định</td>
+                        </tr>
+                        <tr>
+                            <td><code>loop</code></td>
+                            <td>video/audio</td>
+                            <td>Phát lại liên tục</td>
+                        </tr>
+                        <tr>
+                            <td><code>poster</code></td>
+                            <td>video</td>
+                            <td>Ảnh thumbnail trước khi phát</td>
+                        </tr>
+                        <tr>
+                            <td><code>preload</code></td>
+                            <td>video/audio</td>
+                            <td>none / metadata / auto</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <!-- DEMO: Media -->
+                <h3>🔍 Demo: Nhúng YouTube (iframe)</h3>
+                <div class="demo-area">
+                    <div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:8px">
+                        <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ"
+                            style="position:absolute;top:0;left:0;width:100%;height:100%;border:none"
+                            allowfullscreen></iframe>
+                    </div>
+                    <p style="font-size:0.75rem;color:rgba(167,139,250,0.6);margin-top:6px;font-style:italic">↑ iframe
+                        nhúng YouTube — responsive 16:9</p>
+                </div>
+
+                <h3>🔍 Demo: Audio player</h3>
+                <div class="demo-area">
+                    <p style="font-size:0.8rem;color:#a78bfa;margin-bottom:6px">Trình duyệt tự tạo player khi dùng <code
+                            style="background:rgba(139,92,246,0.15);padding:1px 5px;border-radius:3px">controls</code>:
+                    </p>
+                    <audio controls style="width:100%">
+                        <source src="demo.mp3" type="audio/mpeg">
+                        Trình duyệt không hỗ trợ audio.
+                    </audio>
+                    <p style="font-size:0.72rem;color:rgba(255,255,255,0.35);margin-top:4px">⚠️ File demo.mp3 không có —
+                        chỉ minh hoạ giao diện player</p>
+                </div>
+            </section>
+
+            <!-- ====== 9. THUỘC TÍNH PHỔ BIẾN ====== -->
+            <section id="sec-attrs" class="card">
+                <h2>9. ⚙️ Thuộc Tính Phổ Biến (Global Attributes)</h2>
+                <p class="desc">Thuộc tính có thể dùng trên <strong>mọi thẻ HTML</strong>.</p>
+                <table class="ref-table">
+                    <thead>
+                        <tr>
+                            <th>Thuộc tính</th>
+                            <th>Cú pháp</th>
+                            <th>Công dụng</th>
+                            <th>Ví dụ</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>id</code></td>
+                            <td><code>id="main"</code></td>
+                            <td>Định danh duy nhất (unique)</td>
+                            <td>CSS: #main { }, JS: getElementById</td>
+                        </tr>
+                        <tr>
+                            <td><code>class</code></td>
+                            <td><code>class="btn primary"</code></td>
+                            <td>Phân loại, nhóm (nhiều phần tử)</td>
+                            <td>CSS: .btn { }, nhiều class cách dấu cách</td>
+                        </tr>
+                        <tr>
+                            <td><code>style</code></td>
+                            <td><code>style="color:red"</code></td>
+                            <td>CSS inline (không khuyến khích)</td>
+                            <td>Chỉ dùng khi cần override nhanh</td>
+                        </tr>
+                        <tr>
+                            <td><code>title</code></td>
+                            <td><code>title="Tooltip"</code></td>
+                            <td>Tooltip khi hover</td>
+                            <td>Giải thích ngắn cho phần tử</td>
+                        </tr>
+                        <tr>
+                            <td><code>hidden</code></td>
+                            <td><code>hidden</code></td>
+                            <td>Ẩn phần tử</td>
+                            <td>Giống display: none</td>
+                        </tr>
+                        <tr>
+                            <td><code>tabindex</code></td>
+                            <td><code>tabindex="1"</code></td>
+                            <td>Thứ tự Tab khi navigate</td>
+                            <td>Accessibility, custom focus order</td>
+                        </tr>
+                        <tr>
+                            <td><code>data-*</code></td>
+                            <td><code>data-id="42"</code></td>
+                            <td>Lưu data tuỳ chỉnh</td>
+                            <td>JS: element.dataset.id</td>
+                        </tr>
+                        <tr>
+                            <td><code>contenteditable</code></td>
+                            <td><code>contenteditable="true"</code></td>
+                            <td>Cho phép sửa nội dung</td>
+                            <td>Tạo editor inline</td>
+                        </tr>
+                        <tr>
+                            <td><code>draggable</code></td>
+                            <td><code>draggable="true"</code></td>
+                            <td>Cho phép kéo thả</td>
+                            <td>Drag & Drop UI</td>
+                        </tr>
+                        <tr>
+                            <td><code>lang</code></td>
+                            <td><code>lang="vi"</code></td>
+                            <td>Ngôn ngữ nội dung</td>
+                            <td>SEO, đọc màn hình</td>
+                        </tr>
+                        <tr>
+                            <td><code>dir</code></td>
+                            <td><code>dir="rtl"</code></td>
+                            <td>Hướng text (ltr/rtl)</td>
+                            <td>Tiếng Ả Rập, Hebrew</td>
+                        </tr>
+                        <tr>
+                            <td><code>role</code></td>
+                            <td><code>role="button"</code></td>
+                            <td>Vai trò accessibility (ARIA)</td>
+                            <td>Đọc màn hình cho người khiếm thị</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <!-- DEMO: Global Attributes -->
+                <h3>🔍 Demo: Thuộc tính tương tác</h3>
+                <div class="demo-area">
+                    <p class="demo-label">title — Hover để thấy tooltip</p>
+                    <p title="Đây là tooltip hiện khi hover!"
+                        style="display:inline-block;padding:8px 16px;background:rgba(99,102,241,0.15);border:1px solid rgba(99,102,241,0.3);border-radius:6px;color:#a5b4fc;cursor:help;font-size:0.85rem">
+                        🔍 Hover lên tôi để thấy tooltip!</p>
+
+                    <p class="demo-label" style="margin-top:12px">contenteditable — Click để sửa nội dung</p>
+                    <div contenteditable="true"
+                        style="padding:10px 14px;background:rgba(52,211,153,0.1);border:1px dashed rgba(52,211,153,0.4);border-radius:6px;color:#6ee7b7;font-size:0.85rem;min-height:40px">
+                        ✏️ Click vào đây rồi gõ bất kỳ — không cần JS!</div>
+
+                    <p class="demo-label" style="margin-top:12px">hidden — Ẩn phần tử (không hiện gì cả)</p>
+                    <div style="display:flex;gap:8px;align-items:center">
+                        <span
+                            style="padding:6px 12px;background:rgba(139,92,246,0.15);border:1px solid rgba(139,92,246,0.3);border-radius:6px;color:#c4b5fd;font-size:0.82rem">A
+                            (visible)</span>
+                        <span hidden
+                            style="padding:6px 12px;background:rgba(248,113,113,0.15);border-radius:6px;color:#fca5a5;font-size:0.82rem">B
+                            (hidden — bạn không thấy tôi!)</span>
+                        <span
+                            style="padding:6px 12px;background:rgba(139,92,246,0.15);border:1px solid rgba(139,92,246,0.3);border-radius:6px;color:#c4b5fd;font-size:0.82rem">C
+                            (visible)</span>
+                        <span style="font-size:0.72rem;color:rgba(248,113,113,0.6)">← B bị hidden, không chiếm
+                            chỗ</span>
+                    </div>
+
+                    <p class="demo-label" style="margin-top:12px">data-* — Lưu data tuỳ chỉnh</p>
+                    <button data-product-id="42" data-price="199000"
+                        onclick="alert('Product ID: ' + this.dataset.productId + '\nGiá: ' + this.dataset.price + 'đ')"
+                        style="padding:8px 16px;background:rgba(244,114,182,0.15);border:1px solid rgba(244,114,182,0.4);border-radius:6px;color:#f9a8d4;cursor:pointer;font-size:0.85rem">🛒
+                        Click — đọc data-product-id & data-price</button>
+
+                    <p class="demo-label" style="margin-top:12px">draggable — Kéo thả phần tử</p>
+                    <div style="display:flex;gap:10px">
+                        <div draggable="true"
+                            style="padding:10px 16px;background:rgba(56,189,248,0.15);border:1px solid rgba(56,189,248,0.3);border-radius:6px;color:#7dd3fc;cursor:grab;font-size:0.82rem">
+                            🔄 Kéo tôi!</div>
+                        <div draggable="true"
+                            style="padding:10px 16px;background:rgba(251,191,36,0.15);border:1px solid rgba(251,191,36,0.3);border-radius:6px;color:#fcd34d;cursor:grab;font-size:0.82rem">
+                            🔄 Kéo tôi nữa!</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ====== 10. META & HEAD ====== -->
+            <section id="sec-meta" class="card">
+                <h2>10. 🧠 Meta & Head Tags</h2>
+                <p class="desc">Các thẻ trong &lt;head&gt; — cấu hình trang, SEO, chia sẻ mạng xã hội.</p>
+                <div class="code-block">
+                    <pre><code><span class="cm">// Cơ bản</span>
+&lt;meta charset="UTF-8"&gt;
+&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+&lt;meta name="description" content="Mô tả trang cho SEO"&gt;
+&lt;meta name="keywords" content="html, css, cheatsheet"&gt;
+&lt;meta name="author" content="Tên bạn"&gt;
+
+<span class="cm">// Open Graph (Facebook, Zalo share)</span>
+&lt;meta property="og:title" content="Tiêu đề"&gt;
+&lt;meta property="og:description" content="Mô tả"&gt;
+&lt;meta property="og:image" content="thumb.jpg"&gt;
+
+<span class="cm">// Favicon</span>
+&lt;link rel="icon" href="favicon.ico"&gt;
+
+<span class="cm">// CSS & Font</span>
+&lt;link rel="stylesheet" href="style.css"&gt;
+&lt;link rel="preconnect" href="https://fonts.googleapis.com"&gt;
+
+<span class="cm">// JavaScript</span>
+&lt;script src="app.js" defer&gt;&lt;/script&gt;</code></pre>
+                </div>
+                <table class="ref-table compact">
+                    <thead>
+                        <tr>
+                            <th>Thẻ/Thuộc tính</th>
+                            <th>Công dụng</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>&lt;title&gt;</code></td>
+                            <td>Tiêu đề tab trình duyệt (SEO quan trọng)</td>
+                        </tr>
+                        <tr>
+                            <td><code>charset="UTF-8"</code></td>
+                            <td>Hỗ trợ tiếng Việt & Unicode</td>
+                        </tr>
+                        <tr>
+                            <td><code>viewport</code></td>
+                            <td>Responsive trên mobile</td>
+                        </tr>
+                        <tr>
+                            <td><code>description</code></td>
+                            <td>Mô tả hiện trên Google Search</td>
+                        </tr>
+                        <tr>
+                            <td><code>og:*</code></td>
+                            <td>Preview khi share lên Facebook/Zalo</td>
+                        </tr>
+                        <tr>
+                            <td><code>defer</code></td>
+                            <td>Script chạy sau khi HTML parse xong</td>
+                        </tr>
+                        <tr>
+                            <td><code>async</code></td>
+                            <td>Script tải song song, chạy ngay khi xong</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <!-- DEMO: defer vs async -->
+                <h3>🔍 Demo: defer vs async (sơ đồ)</h3>
+                <div class="demo-area">
+                    <div
+                        style="font-family:'Fira Code',monospace;font-size:0.75rem;color:#cbd5e1;line-height:2;overflow-x:auto">
+                        <pre
+                            style="margin:0"><span style="color:#a78bfa;font-weight:600">Không có gì:</span>  HTML ██████<span style="color:#f87171">⏸DỪNG</span>──<span style="color:#fbbf24">tải JS</span>──<span style="color:#fb923c">chạy JS</span>──██████ HTML tiếp
+
+<span style="color:#a78bfa;font-weight:600">async:</span>       HTML ██████████████████████████████ HTML
+                     <span style="color:#fbbf24">tải JS ─────┐</span>
+                                 <span style="color:#f87171">⏸</span><span style="color:#fb923c">chạy JS</span>  (chạy ngay khi tải xong → có thể giữa lúc parse HTML)
+
+<span style="color:#a78bfa;font-weight:600">defer: ⭐</span>    HTML ██████████████████████████████ HTML xong ──<span style="color:#fb923c">chạy JS</span>
+                     <span style="color:#fbbf24">tải JS ─────────────────────┘</span>  (chạy SAU khi HTML parse xong)</pre>
+                    </div>
+                    <p style="font-size:0.75rem;color:rgba(167,139,250,0.7);margin-top:8px">⭐ <strong>defer</strong> là
+                        lựa chọn tốt nhất — tải song song + chạy đúng thứ tự sau HTML</p>
+                </div>
+
+                <!-- DEMO: Open Graph preview -->
+                <h3>🔍 Demo: Open Graph — Preview khi share</h3>
+                <div class="demo-area">
+                    <p style="font-size:0.78rem;color:#a78bfa;margin-bottom:8px">Khi share lên Facebook/Zalo, meta og:*
+                        tạo preview card:</p>
+                    <div
+                        style="max-width:400px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:10px;overflow:hidden">
+                        <div
+                            style="height:120px;background:linear-gradient(135deg,rgba(139,92,246,0.3),rgba(244,114,182,0.2));display:flex;align-items:center;justify-content:center;font-size:2rem">
+                            🌐</div>
+                        <div style="padding:10px 14px">
+                            <p style="font-size:0.72rem;color:rgba(255,255,255,0.35);text-transform:uppercase">
+                                example.com</p>
+                            <p style="font-size:0.9rem;font-weight:700;color:#e2e8f0;margin-top:2px">og:title — Tiêu đề
+                                trang</p>
+                            <p style="font-size:0.78rem;color:rgba(255,255,255,0.5);margin-top:2px">og:description — Mô
+                                tả ngắn hiện ở đây khi người dùng share link</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ====== 11. THẺ KHÁC ====== -->
+            <section id="sec-misc" class="card">
+                <h2>11. 🧩 Thẻ Hữu Ích Khác</h2>
+                <p class="desc">Các thẻ bổ sung hay dùng trong thực tế.</p>
+                <table class="ref-table">
+                    <thead>
+                        <tr>
+                            <th>Thẻ</th>
+                            <th>Cú pháp</th>
+                            <th>Công dụng</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>&lt;div&gt;</code></td>
+                            <td><code>&lt;div class="box"&gt;...&lt;/div&gt;</code></td>
+                            <td>Container block (nhóm phần tử)</td>
+                        </tr>
+                        <tr>
+                            <td><code>&lt;span&gt;</code></td>
+                            <td><code>&lt;span&gt;text&lt;/span&gt;</code></td>
+                            <td>Container inline (style 1 phần text)</td>
+                        </tr>
+                        <tr>
+                            <td><code>&lt;iframe&gt;</code></td>
+                            <td><code>&lt;iframe src="url"&gt;&lt;/iframe&gt;</code></td>
+                            <td>Nhúng trang khác (YouTube, Map)</td>
+                        </tr>
+                        <tr>
+                            <td><code>&lt;canvas&gt;</code></td>
+                            <td><code>&lt;canvas id="c"&gt;&lt;/canvas&gt;</code></td>
+                            <td>Vẽ đồ hoạ 2D/3D bằng JS</td>
+                        </tr>
+                        <tr>
+                            <td><code>&lt;svg&gt;</code></td>
+                            <td><code>&lt;svg&gt;...&lt;/svg&gt;</code></td>
+                            <td>Đồ hoạ vector (icon, biểu đồ)</td>
+                        </tr>
+                        <tr>
+                            <td><code>&lt;template&gt;</code></td>
+                            <td><code>&lt;template&gt;...&lt;/template&gt;</code></td>
+                            <td>HTML ẩn, clone bằng JS</td>
+                        </tr>
+                        <tr>
+                            <td><code>&lt;noscript&gt;</code></td>
+                            <td><code>&lt;noscript&gt;Bật JS&lt;/noscript&gt;</code></td>
+                            <td>Hiện khi JS bị tắt</td>
+                        </tr>
+                        <tr>
+                            <td><code>&lt;progress&gt;</code></td>
+                            <td><code>&lt;progress value="70" max="100"&gt;</code></td>
+                            <td>Thanh tiến trình</td>
+                        </tr>
+                        <tr>
+                            <td><code>&lt;meter&gt;</code></td>
+                            <td><code>&lt;meter value="0.7"&gt;</code></td>
+                            <td>Đo lường (pin, dung lượng)</td>
+                        </tr>
+                        <tr>
+                            <td><code>&lt;dialog&gt;</code></td>
+                            <td><code>&lt;dialog open&gt;Popup&lt;/dialog&gt;</code></td>
+                            <td>Modal/popup HTML native</td>
+                        </tr>
+                        <tr>
+                            <td><code>&lt;wbr&gt;</code></td>
+                            <td><code>super&lt;wbr&gt;long&lt;wbr&gt;word</code></td>
+                            <td>Gợi ý vị trí ngắt dòng</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="demo-area">
+                    <p class="demo-label">Demo: &lt;progress&gt; & &lt;meter&gt;</p>
+                    <div style="display:flex;gap:30px;align-items:center;flex-wrap:wrap">
+                        <div><label style="color:#a78bfa">Progress: </label><progress value="70" max="100"
+                                style="height:20px"></progress></div>
+                        <div><label style="color:#a78bfa">Meter: </label><meter value="0.7" min="0" max="1"
+                                style="height:20px"></meter></div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- PAGE NAVIGATION -->
+    <nav
+        style="position:fixed;bottom:0;left:0;right:0;z-index:9999;background:rgba(10,10,26,0.95);backdrop-filter:blur(10px);border-top:1px solid rgba(139,92,246,0.2);padding:8px 16px;display:flex;justify-content:center;gap:8px;flex-wrap:wrap">
+        <a href="index.html"
+            style="padding:6px 14px;background:rgba(139,92,246,0.2);border:1px solid rgba(139,92,246,0.3);border-radius:6px;color:#c4b5fd;text-decoration:none;font-size:0.78rem;font-weight:600;transition:all 0.2s"
+            onmouseover="this.style.background='rgba(139,92,246,0.4)'"
+            onmouseout="this.style.background='rgba(139,92,246,0.2)'">🏠 Trang chủ</a>
+        <a href="css-reference.html"
+            style="padding:6px 14px;background:rgba(56,189,248,0.15);border:1px solid rgba(56,189,248,0.3);border-radius:6px;color:#7dd3fc;text-decoration:none;font-size:0.78rem;font-weight:600;transition:all 0.2s"
+            onmouseover="this.style.background='rgba(56,189,248,0.3)'"
+            onmouseout="this.style.background='rgba(56,189,248,0.15)'">📘 CSS Reference</a>
+        <a href="css-demo.html"
+            style="padding:6px 14px;background:rgba(244,114,182,0.15);border:1px solid rgba(244,114,182,0.3);border-radius:6px;color:#f9a8d4;text-decoration:none;font-size:0.78rem;font-weight:600;transition:all 0.2s"
+            onmouseover="this.style.background='rgba(244,114,182,0.3)'"
+            onmouseout="this.style.background='rgba(244,114,182,0.15)'">🎨 CSS Demo</a>
+    </nav>
+
+    <!-- FOOTER -->
+    <footer class="site-footer" style="padding-bottom:60px">
+        <p>📋 HTML5 Cheat Sheet — Tài liệu ôn tập nhanh</p>
+        <p>Dùng kết hợp với <a href="css-reference.html" style="color:#a78bfa">CSS Cheat Sheet</a></p>
+    </footer>
+
+</body>
+
+</html>

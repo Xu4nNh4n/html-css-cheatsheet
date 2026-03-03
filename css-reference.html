@@ -1,0 +1,2040 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ôn Lại CSS & HTML - Hướng Dẫn Trực Quan</title>
+    <link rel="stylesheet" href="styles.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&family=Fira+Code:wght@400;500&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- ========== HERO HEADER ========== -->
+    <header class="hero">
+        <h1>📘 Ôn Lại CSS & HTML</h1>
+        <p class="subtitle">Hướng dẫn trực quan từng thuộc tính CSS — có ví dụ minh hoạ ngay!</p>
+    </header>
+
+    <!-- ========== PAGE WRAPPER (sidebar + content) ========== -->
+    <div class="page-wrapper">
+
+        <!-- ========== SIDEBAR NAVIGATION ========== -->
+        <nav class="toc" id="sidebar-toc">
+            <h2>📑 Mục Lục</h2>
+            <ul>
+                <li><a href="#sec-display" class="toc-link">1. display</a></li>
+                <li><a href="#sec-flexbox" class="toc-link">2. Flexbox</a></li>
+                <li><a href="#sec-grid" class="toc-link">3. Grid</a></li>
+                <li><a href="#sec-position" class="toc-link">4. position</a></li>
+                <li><a href="#sec-box-model" class="toc-link">5. Box Model</a></li>
+                <li><a href="#sec-colors" class="toc-link">6. Màu sắc & Gradient</a></li>
+                <li><a href="#sec-typography" class="toc-link">7. Typography</a></li>
+                <li><a href="#sec-transform" class="toc-link">8. Transform</a></li>
+                <li><a href="#sec-transition" class="toc-link">9. Transition</a></li>
+                <li><a href="#sec-animation" class="toc-link">10. Animation</a></li>
+                <li><a href="#sec-pseudo" class="toc-link">11. Pseudo</a></li>
+                <li><a href="#sec-responsive" class="toc-link">12. Responsive</a></li>
+                <li><a href="#sec-overflow" class="toc-link">13. Overflow</a></li>
+                <li><a href="#sec-opacity-visibility" class="toc-link">14. Opacity</a></li>
+                <li><a href="#sec-shadow" class="toc-link">15. Shadow</a></li>
+                <li><a href="#sec-border" class="toc-link">16. Border</a></li>
+                <li><a href="#sec-selector" class="toc-link">17. Selectors</a></li>
+                <li style="margin-top:10px;border-top:1px solid rgba(139,92,246,0.2);padding-top:10px"><a
+                        href="css-demo.html" class="toc-link" style="color:#f9a8d4;font-weight:600">🎨 CSS Demo Page
+                        →</a></li>
+            </ul>
+        </nav>
+
+        <!-- ========== MAIN CONTENT ========== -->
+        <main>
+
+            <!-- ==================== 1. DISPLAY ==================== -->
+            <section id="sec-display" class="card">
+                <h2>1. display</h2>
+                <p class="desc">Xác định cách phần tử hiển thị trên trang. Đây là thuộc tính nền tảng của CSS layout.
+                </p>
+
+                <div class="prop-table">
+                    <div class="prop-row">
+                        <code>display: block;</code>
+                        <span>Chiếm trọn 1 dòng ngang (như &lt;div&gt;, &lt;p&gt;, &lt;h1&gt;)</span>
+                    </div>
+                    <div class="prop-row">
+                        <code>display: inline;</code>
+                        <span>Chỉ chiếm bằng nội dung, không xuống dòng (như &lt;span&gt;, &lt;a&gt;)</span>
+                    </div>
+                    <div class="prop-row">
+                        <code>display: inline-block;</code>
+                        <span>Như inline nhưng có thể set width/height</span>
+                    </div>
+                    <div class="prop-row">
+                        <code>display: flex;</code>
+                        <span>Bật chế độ Flexbox cho container</span>
+                    </div>
+                    <div class="prop-row">
+                        <code>display: grid;</code>
+                        <span>Bật chế độ Grid cho container</span>
+                    </div>
+                    <div class="prop-row">
+                        <code>display: none;</code>
+                        <span>Ẩn hoàn toàn phần tử (không chiếm không gian)</span>
+                    </div>
+                </div>
+
+                <h3>🔍 Demo trực quan</h3>
+
+                <!-- Demo: display: block -->
+                <div class="demo-area">
+                    <p class="demo-label">📦 display: block — Mỗi phần tử chiếm TRỌN 1 dòng (dù nội dung ngắn)</p>
+                    <div class="demo-display-section">
+                        <div class="d-block">Block 1 — tui chiếm hết dòng ← → </div>
+                        <div class="d-block">Block 2 — tui cũng chiếm hết dòng</div>
+                        <div class="d-block d-block-short">Block 3 — nội dung ngắn nhưng vẫn full dòng!</div>
+                    </div>
+                </div>
+
+                <!-- Demo: display: inline -->
+                <div class="demo-area">
+                    <p class="demo-label">📝 display: inline — Nằm cùng hàng, chỉ rộng bằng nội dung. ⚠️ KHÔNG set được
+                        width/height</p>
+                    <div class="demo-display-section">
+                        <span class="d-inline">inline A</span>
+                        <span class="d-inline">inline B</span>
+                        <span class="d-inline">inline C</span>
+                        <span class="d-inline d-inline-try-size">inline D (đã set width:200px nhưng KHÔNG có tác
+                            dụng!)</span>
+                    </div>
+                </div>
+
+                <!-- Demo: display: inline-block -->
+                <div class="demo-area">
+                    <p class="demo-label">🧱 display: inline-block — Nằm cùng hàng + SET ĐƯỢC width/height</p>
+                    <div class="demo-display-section">
+                        <span class="d-inline-block">120×50</span>
+                        <span class="d-inline-block d-ib-big">160×60</span>
+                        <span class="d-inline-block">120×50</span>
+                    </div>
+                    <p class="demo-hint">↑ Giống inline (cùng hàng) nhưng có thể set kích thước như block!</p>
+                </div>
+
+                <!-- Demo: display: none vs visibility: hidden -->
+                <div class="demo-area">
+                    <p class="demo-label">🚫 display: none vs visibility: hidden — So sánh cách ẩn phần tử</p>
+                    <div class="demo-display-compare">
+                        <div class="demo-compare-col">
+                            <p class="demo-hint">Bình thường (3 ô):</p>
+                            <div class="demo-display-section demo-row">
+                                <div class="d-compare-box">A</div>
+                                <div class="d-compare-box">B</div>
+                                <div class="d-compare-box">C</div>
+                            </div>
+                        </div>
+                        <div class="demo-compare-col">
+                            <p class="demo-hint">display: none (B biến mất, KHÔNG chiếm chỗ):</p>
+                            <div class="demo-display-section demo-row">
+                                <div class="d-compare-box">A</div>
+                                <div class="d-compare-box d-none-box">B</div>
+                                <div class="d-compare-box">C</div>
+                            </div>
+                        </div>
+                        <div class="demo-compare-col">
+                            <p class="demo-hint">visibility: hidden (B ẩn nhưng VẪN chiếm chỗ):</p>
+                            <div class="demo-display-section demo-row">
+                                <div class="d-compare-box">A</div>
+                                <div class="d-compare-box d-vis-hidden">B</div>
+                                <div class="d-compare-box">C</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="code-block">
+                    <pre><code>/* Block: chiếm trọn hàng, giống &lt;div&gt;, &lt;p&gt;, &lt;h1&gt; */
+.box { display: block; }
+
+/* Inline: nằm cùng hàng, KHÔNG set được width/height, giống &lt;span&gt;, &lt;a&gt; */
+.tag { display: inline; }
+
+/* Inline-block: nằm cùng hàng + CÓ THỂ set width/height */
+.badge { display: inline-block; width: 120px; height: 50px; }
+
+/* None: ẩn hoàn toàn, không chiếm không gian */
+.hidden { display: none; }
+
+/* So sánh: visibility hidden — ẩn nhưng VẪN chiếm không gian */
+.ghost { visibility: hidden; }</code></pre>
+                </div>
+            </section>
+
+            <!-- ==================== 2. FLEXBOX ==================== -->
+            <section id="sec-flexbox" class="card">
+                <h2>2. Flexbox</h2>
+                <p class="desc">Hệ thống layout <strong>1 chiều</strong> mạnh mẽ nhất CSS. Dùng để sắp xếp, căn chỉnh
+                    và phân bố không gian giữa các phần tử con theo <strong>1 hướng</strong> (ngang HOẶC dọc).
+                </p>
+
+                <!-- ===== KHÁI NIỆM CỐT LÕI ===== -->
+                <h3>💡 Khái niệm cốt lõi: Main Axis vs Cross Axis</h3>
+                <div class="demo-area">
+                    <p class="demo-hint" style="margin-bottom: 12px;">
+                        Flexbox hoạt động dựa trên <strong style="color:#f472b6;">2 trục</strong>. Hiểu rõ 2 trục này
+                        là chìa khóa để làm chủ Flexbox!
+                    </p>
+                    <div class="flex-axis-demo">
+                        <div class="flex-axis-box">
+                            <div class="flex-axis-label-main">← Main Axis (trục chính) → <code
+                                    style="font-size:0.7rem">justify-content</code></div>
+                            <div class="flex-axis-label-cross">↕ Cross Axis (trục phụ) <code
+                                    style="font-size:0.7rem">align-items</code></div>
+                            <div class="flex-axis-items">
+                                <div class="flex-item">1</div>
+                                <div class="flex-item">2</div>
+                                <div class="flex-item">3</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex-axis-info">
+                        <div class="flex-axis-info-card">
+                            <strong>📐 flex-direction: row</strong>
+                            <span>Main = ← ngang → | Cross = ↕ dọc</span>
+                        </div>
+                        <div class="flex-axis-info-card">
+                            <strong>📐 flex-direction: column</strong>
+                            <span>Main = ↕ dọc | Cross = ← ngang →</span>
+                        </div>
+                    </div>
+                    <p class="demo-hint" style="margin-top: 12px;">
+                        ⚠️ Khi đổi <code>flex-direction</code>, 2 trục sẽ <strong>đổi chỗ nhau</strong>!
+                        Vì vậy <code>justify-content</code> và <code>align-items</code> cũng đổi hướng theo.
+                    </p>
+                </div>
+
+                <!-- ===== BẢNG THUỘC TÍNH CONTAINER ===== -->
+                <h3>📦 Thuộc tính Container (cha)</h3>
+                <p class="demo-hint">Các thuộc tính này đặt trên phần tử <strong>CHA</strong> — phần tử có
+                    <code>display: flex</code>
+                </p>
+                <div class="prop-table">
+                    <div class="prop-row header-row">
+                        <code>Thuộc tính</code>
+                        <span>Giải thích</span>
+                    </div>
+                    <div class="prop-row">
+                        <code>display: flex;</code>
+                        <span>⭐ Bật chế độ Flexbox cho container. <strong>Bắt buộc phải có!</strong> Không có dòng
+                            này thì mọi thứ bên dưới đều vô nghĩa.</span>
+                    </div>
+                    <div class="prop-row">
+                        <code>flex-direction</code>
+                        <span><strong>row</strong> (ngang ←→, mặc định) | <strong>column</strong> (dọc ↕) |
+                            row-reverse (ngang ngược ←) | column-reverse (dọc ngược ↑)</span>
+                    </div>
+                    <div class="prop-row">
+                        <code>justify-content</code>
+                        <span>Căn theo <strong>trục chính (Main Axis)</strong>: flex-start | center | flex-end
+                            | space-between | space-around | space-evenly</span>
+                    </div>
+                    <div class="prop-row">
+                        <code>align-items</code>
+                        <span>Căn theo <strong>trục phụ (Cross Axis)</strong>: flex-start | center | flex-end
+                            | stretch (mặc định) | baseline</span>
+                    </div>
+                    <div class="prop-row">
+                        <code>flex-wrap</code>
+                        <span><strong>nowrap</strong> (mặc định — ép tất cả trên 1 hàng, có thể bị tràn) |
+                            <strong>wrap</strong> (xuống dòng khi hết chỗ) | wrap-reverse</span>
+                    </div>
+                    <div class="prop-row">
+                        <code>flex-flow</code>
+                        <span>⭐ <strong>Viết tắt</strong> gộp <code>flex-direction</code> +
+                            <code>flex-wrap</code>. Vd: <code>flex-flow: row wrap</code> =
+                            ngang + tự xuống dòng</span>
+                    </div>
+                    <div class="prop-row">
+                        <code>align-content</code>
+                        <span>Căn các <strong>hàng</strong> khi có <code>flex-wrap: wrap</code> và nhiều dòng:
+                            flex-start | center | space-between | space-around | stretch</span>
+                    </div>
+                    <div class="prop-row">
+                        <code>gap</code>
+                        <span>Khoảng cách giữa các phần tử con. <code>gap: 10px</code> (đều) hoặc
+                            <code>gap: 10px 20px</code> (dọc ngang)</span>
+                    </div>
+                </div>
+
+                <!-- ===== BẢNG THUỘC TÍNH ITEM ===== -->
+                <h3>🧩 Thuộc tính Item (con)</h3>
+                <p class="demo-hint">Các thuộc tính này đặt trên phần tử <strong>CON</strong> — bên trong container
+                    flex.
+                </p>
+                <div class="prop-table">
+                    <div class="prop-row header-row">
+                        <code>Thuộc tính</code>
+                        <span>Giải thích</span>
+                    </div>
+                    <div class="prop-row">
+                        <code>flex-grow</code>
+                        <span>Tỷ lệ <strong>mở rộng</strong> khi có không gian thừa. Mặc định = 0 (không mở rộng).
+                            <code>flex-grow: 1</code> = chiếm hết chỗ trống.</span>
+                    </div>
+                    <div class="prop-row">
+                        <code>flex-shrink</code>
+                        <span>Tỷ lệ <strong>co lại</strong> khi thiếu chỗ. Mặc định = 1 (tự co).
+                            <code>flex-shrink: 0</code> = KHÔNG co lại.</span>
+                    </div>
+                    <div class="prop-row">
+                        <code>flex-basis</code>
+                        <span>Kích thước <strong>ban đầu</strong> trước khi grow/shrink. Giống width nhưng thông
+                            minh hơn. Vd: <code>flex-basis: 200px</code> hoặc <code>flex-basis: 30%</code></span>
+                    </div>
+                    <div class="prop-row">
+                        <code>flex: 1;</code>
+                        <span>⭐ <strong>Viết tắt</strong> của <code>flex-grow: 1; flex-shrink: 1; flex-basis:
+                                0%</code>. Item sẽ chia đều không gian. <code>flex: 2</code> = gấp đôi
+                            <code>flex: 1</code></span>
+                    </div>
+                    <div class="prop-row">
+                        <code>align-self</code>
+                        <span>Ghi đè <code>align-items</code> cho <strong>riêng 1 item</strong>: auto | flex-start
+                            | center | flex-end | stretch</span>
+                    </div>
+                    <div class="prop-row">
+                        <code>order</code>
+                        <span>Thay đổi <strong>thứ tự hiển thị</strong> (không đổi HTML). Mặc định = 0. Số nhỏ
+                            hơn → hiển thị trước.</span>
+                    </div>
+                </div>
+
+                <!-- ══════════════════════════════════════════════════════
+                     DEMO SECTIONS
+                     ══════════════════════════════════════════════════════ -->
+
+                <!-- ===== DEMO: flex-direction ===== -->
+                <h3>🔍 Demo: flex-direction — Hướng xếp items</h3>
+                <div class="demo-area">
+                    <p class="demo-hint">Quyết định items xếp theo hướng nào. Đây cũng là thứ quyết định Main Axis!</p>
+                    <p class="demo-label">row (ngang ←→, mặc định)</p>
+                    <div class="flex-demo" style="flex-direction: row;">
+                        <div class="flex-item">1</div>
+                        <div class="flex-item">2</div>
+                        <div class="flex-item">3</div>
+                    </div>
+                    <p class="demo-label">row-reverse (ngang ngược →←)</p>
+                    <div class="flex-demo" style="flex-direction: row-reverse;">
+                        <div class="flex-item">1</div>
+                        <div class="flex-item">2</div>
+                        <div class="flex-item">3</div>
+                    </div>
+                    <p class="demo-label">column (dọc ↓)</p>
+                    <div class="flex-demo" style="flex-direction: column; height: auto;">
+                        <div class="flex-item">1</div>
+                        <div class="flex-item">2</div>
+                        <div class="flex-item">3</div>
+                    </div>
+                    <p class="demo-label">column-reverse (dọc ngược ↑)</p>
+                    <div class="flex-demo" style="flex-direction: column-reverse; height: auto;">
+                        <div class="flex-item">1</div>
+                        <div class="flex-item">2</div>
+                        <div class="flex-item">3</div>
+                    </div>
+                </div>
+
+                <!-- ===== DEMO: justify-content ===== -->
+                <h3>🔍 Demo: justify-content — Căn theo trục chính</h3>
+                <div class="demo-area">
+                    <p class="demo-hint">Phân bố các items dọc theo Main Axis (trục chính). Khi row → ngang, khi column
+                        → dọc.</p>
+
+                    <p class="demo-label">flex-start (mặc định) — dồn về đầu</p>
+                    <div class="flex-demo" style="justify-content: flex-start;">
+                        <div class="flex-item">1</div>
+                        <div class="flex-item">2</div>
+                        <div class="flex-item">3</div>
+                    </div>
+                    <p class="demo-label">center — căn giữa</p>
+                    <div class="flex-demo" style="justify-content: center;">
+                        <div class="flex-item">1</div>
+                        <div class="flex-item">2</div>
+                        <div class="flex-item">3</div>
+                    </div>
+                    <p class="demo-label">flex-end — dồn về cuối</p>
+                    <div class="flex-demo" style="justify-content: flex-end;">
+                        <div class="flex-item">1</div>
+                        <div class="flex-item">2</div>
+                        <div class="flex-item">3</div>
+                    </div>
+                    <p class="demo-label">space-between — phân đều, KHÔNG có khoảng ở 2 đầu</p>
+                    <div class="flex-demo" style="justify-content: space-between;">
+                        <div class="flex-item">1</div>
+                        <div class="flex-item">2</div>
+                        <div class="flex-item">3</div>
+                    </div>
+                    <p class="demo-label">space-around — phân đều, khoảng 2 đầu = 1/2 khoảng giữa</p>
+                    <div class="flex-demo" style="justify-content: space-around;">
+                        <div class="flex-item">1</div>
+                        <div class="flex-item">2</div>
+                        <div class="flex-item">3</div>
+                    </div>
+                    <p class="demo-label">space-evenly — phân đều, TẤT CẢ khoảng cách BẰNG nhau</p>
+                    <div class="flex-demo" style="justify-content: space-evenly;">
+                        <div class="flex-item">1</div>
+                        <div class="flex-item">2</div>
+                        <div class="flex-item">3</div>
+                    </div>
+                    <p class="demo-hint" style="margin-top: 12px;">
+                        💡 <strong>So sánh space-*</strong>: between = không có khoảng 2 đầu |
+                        around = khoảng 2 đầu bằng 1/2 | evenly = tất cả khoảng bằng nhau.
+                    </p>
+                </div>
+
+                <!-- ===== DEMO: align-items ===== -->
+                <h3>🔍 Demo: align-items — Căn theo trục phụ (dọc)</h3>
+                <div class="demo-area">
+                    <p class="demo-hint" style="margin-bottom:12px">
+                        <code>align-items</code> quyết định items nằm ở đâu theo <strong style="color:#38bdf8">chiều
+                            DỌC</strong>
+                        (khi flex-direction: row).<br>
+                        Container bên dưới có chiều cao <strong>120px</strong> (viền nét đứt), mỗi item có chiều
+                        cao <strong>khác nhau</strong> để thấy rõ sự khác biệt.
+                    </p>
+
+                    <p class="demo-label">⬆️ stretch (mặc định) — items bị KÉO GIÃN cho bằng chiều cao container
+                    </p>
+                    <div class="flex-demo flex-align-container" style="align-items: stretch;">
+                        <div class="flex-item flex-align-item" style="height:auto">
+                            A<br><small>tự giãn</small>
+                        </div>
+                        <div class="flex-item flex-align-item" style="height:auto">
+                            B<br><small>tự giãn</small>
+                        </div>
+                        <div class="flex-item flex-align-item" style="height:auto">
+                            C<br><small>tự giãn</small>
+                        </div>
+                    </div>
+                    <p class="demo-hint">↑ Không set height → items tự kéo giãn full chiều cao container!</p>
+
+                    <p class="demo-label">⬆️ flex-start — tất cả DỒN LÊN TRÊN (mép trên container)</p>
+                    <div class="flex-demo flex-align-container" style="align-items: flex-start;">
+                        <div class="flex-item flex-align-item" style="height:30px">
+                            A<small> 30px</small>
+                        </div>
+                        <div class="flex-item flex-align-item flex-item-highlight" style="height:55px">
+                            B<small> 55px</small>
+                        </div>
+                        <div class="flex-item flex-align-item" style="height:40px">
+                            C<small> 40px</small>
+                        </div>
+                    </div>
+                    <p class="demo-hint">↑ Mép TRÊN của tất cả items ngang hàng nhau — dù chiều cao khác nhau</p>
+
+                    <p class="demo-label">🎯 center — tất cả CĂN GIỮA theo chiều dọc</p>
+                    <div class="flex-demo flex-align-container" style="align-items: center;">
+                        <div class="flex-item flex-align-item" style="height:30px">
+                            A<small> 30px</small>
+                        </div>
+                        <div class="flex-item flex-align-item flex-item-highlight" style="height:55px">
+                            B<small> 55px</small>
+                        </div>
+                        <div class="flex-item flex-align-item" style="height:40px">
+                            C<small> 40px</small>
+                        </div>
+                    </div>
+                    <p class="demo-hint">↑ GIỮA của mỗi item nằm trên cùng 1 đường ngang — hay dùng nhất! ⭐</p>
+
+                    <p class="demo-label">⬇️ flex-end — tất cả DỒN XUỐNG DƯỚI (mép dưới container)</p>
+                    <div class="flex-demo flex-align-container" style="align-items: flex-end;">
+                        <div class="flex-item flex-align-item" style="height:30px">
+                            A<small> 30px</small>
+                        </div>
+                        <div class="flex-item flex-align-item flex-item-highlight" style="height:55px">
+                            B<small> 55px</small>
+                        </div>
+                        <div class="flex-item flex-align-item" style="height:40px">
+                            C<small> 40px</small>
+                        </div>
+                    </div>
+                    <p class="demo-hint">↑ Mép DƯỚI của tất cả items ngang hàng nhau</p>
+
+                    <p class="demo-label">📝 baseline — căn theo ĐƯỜNG CHỮ (chữ thẳng hàng nhau)</p>
+                    <div class="flex-demo flex-align-container" style="align-items: baseline;">
+                        <div class="flex-item flex-align-item" style="height:35px; font-size:0.75rem; padding-top:8px">
+                            chữ nhỏ
+                        </div>
+                        <div class="flex-item flex-align-item flex-item-highlight"
+                            style="height:65px; font-size:1.6rem; padding-top:20px">
+                            CHỮ TO
+                        </div>
+                        <div class="flex-item flex-align-item" style="height:45px; font-size:1rem; padding-top:12px">
+                            chữ vừa
+                        </div>
+                    </div>
+                    <p class="demo-hint">↑ Dù kích thước chữ khác nhau, đáy chữ luôn nằm trên cùng 1 đường ngang!
+                        (ít dùng hơn)</p>
+                </div>
+
+                <!-- ===== DEMO: flex-wrap ===== -->
+                <h3>🔍 Demo: flex-wrap — Xuống dòng khi hết chỗ</h3>
+                <div class="demo-area">
+                    <p class="demo-hint">Khi items quá nhiều/quá rộng, có nên xuống dòng hay ép trên 1 hàng? Mỗi item
+                        dưới đây có <code>flex: 0 0 30%</code> (chiếm 30% container), nên 5 items không thể vừa 1 hàng!
+                    </p>
+
+                    <p class="demo-label">nowrap (mặc định) — ép co lại để vừa 1 hàng, items bị bóp méo! ❌</p>
+                    <div class="flex-demo" style="flex-wrap: nowrap;">
+                        <div class="flex-item" style="flex: 0 0 30%">Item 1 (30%)</div>
+                        <div class="flex-item" style="flex: 0 0 30%">Item 2 (30%)</div>
+                        <div class="flex-item" style="flex: 0 0 30%">Item 3 (30%)</div>
+                        <div class="flex-item" style="flex: 0 0 30%">Item 4 (30%)</div>
+                        <div class="flex-item" style="flex: 0 0 30%">Item 5 (30%)</div>
+                    </div>
+                    <p class="demo-hint">↑ 5 × 30% = 150% > 100% → bị ép co lại hết!</p>
+
+                    <p class="demo-label">wrap — xuống dòng mới khi không đủ chỗ ✅</p>
+                    <div class="flex-demo" style="flex-wrap: wrap;">
+                        <div class="flex-item" style="flex: 0 0 30%">Item 1 (30%)</div>
+                        <div class="flex-item" style="flex: 0 0 30%">Item 2 (30%)</div>
+                        <div class="flex-item" style="flex: 0 0 30%">Item 3 (30%)</div>
+                        <div class="flex-item" style="flex: 0 0 30%">Item 4 (30%)</div>
+                        <div class="flex-item" style="flex: 0 0 30%">Item 5 (30%)</div>
+                    </div>
+                    <p class="demo-hint">↑ 3 items trên dòng 1, 2 items xuống dòng 2 (vì 3 × 30% = 90% vừa 1 hàng)
+                    </p>
+
+                    <p class="demo-label">wrap-reverse — dòng mới lên TRÊN thay vì xuống dưới</p>
+                    <div class="flex-demo" style="flex-wrap: wrap-reverse;">
+                        <div class="flex-item" style="flex: 0 0 30%">Item 1 (30%)</div>
+                        <div class="flex-item" style="flex: 0 0 30%">Item 2 (30%)</div>
+                        <div class="flex-item" style="flex: 0 0 30%">Item 3 (30%)</div>
+                        <div class="flex-item" style="flex: 0 0 30%">Item 4 (30%)</div>
+                        <div class="flex-item" style="flex: 0 0 30%">Item 5 (30%)</div>
+                    </div>
+                    <p class="demo-hint">↑ So sánh với wrap ở trên: Item 4-5 lên TRÊN thay vì xuống dưới!</p>
+                </div>
+
+                <!-- ===== DEMO: gap ===== -->
+                <h3>🔍 Demo: gap — Khoảng cách giữa các items</h3>
+                <div class="demo-area">
+                    <p class="demo-hint">Thay vì dùng margin, <code>gap</code> tạo khoảng cách đều giữa các items mà
+                        KHÔNG thêm ở 2 đầu!</p>
+
+                    <p class="demo-label">gap: 0 (không có khoảng cách)</p>
+                    <div class="flex-demo" style="gap: 0;">
+                        <div class="flex-item">1</div>
+                        <div class="flex-item">2</div>
+                        <div class="flex-item">3</div>
+                    </div>
+                    <p class="demo-label">gap: 8px (khoảng cách nhỏ)</p>
+                    <div class="flex-demo" style="gap: 8px;">
+                        <div class="flex-item">1</div>
+                        <div class="flex-item">2</div>
+                        <div class="flex-item">3</div>
+                    </div>
+                    <p class="demo-label">gap: 24px (khoảng cách lớn)</p>
+                    <div class="flex-demo" style="gap: 24px;">
+                        <div class="flex-item">1</div>
+                        <div class="flex-item">2</div>
+                        <div class="flex-item">3</div>
+                    </div>
+                    <p class="demo-label">gap: 8px 40px (dọc 8px, ngang 40px) — dùng với wrap</p>
+                    <div class="flex-demo" style="gap: 8px 40px; flex-wrap: wrap;">
+                        <div class="flex-item" style="flex: 0 0 25%">1</div>
+                        <div class="flex-item" style="flex: 0 0 25%">2</div>
+                        <div class="flex-item" style="flex: 0 0 25%">3</div>
+                        <div class="flex-item" style="flex: 0 0 25%">4</div>
+                        <div class="flex-item" style="flex: 0 0 25%">5</div>
+                    </div>
+                </div>
+
+                <!-- ===== DEMO: flex-grow / flex-shrink / flex-basis ===== -->
+                <h3>🔍 Demo: flex-grow / flex-shrink / flex-basis</h3>
+                <div class="demo-area">
+                    <p class="demo-hint">3 thuộc tính quan trọng nhất của flex item — quyết định cách item co giãn!</p>
+
+                    <p class="demo-label">Tất cả flex-grow: 0 (mặc định) — items giữ nguyên kích thước</p>
+                    <div class="flex-demo">
+                        <div class="flex-item" style="flex-grow: 0;">grow: 0</div>
+                        <div class="flex-item" style="flex-grow: 0;">grow: 0</div>
+                        <div class="flex-item" style="flex-grow: 0;">grow: 0</div>
+                    </div>
+                    <p class="demo-label">Tất cả flex-grow: 1 — chia đều không gian thừa</p>
+                    <div class="flex-demo">
+                        <div class="flex-item" style="flex-grow: 1;">grow: 1</div>
+                        <div class="flex-item" style="flex-grow: 1;">grow: 1</div>
+                        <div class="flex-item" style="flex-grow: 1;">grow: 1</div>
+                    </div>
+                    <p class="demo-label">flex-grow khác nhau: 1 | 2 | 1 — item giữa chiếm gấp đôi</p>
+                    <div class="flex-demo">
+                        <div class="flex-item" style="flex-grow: 1;">grow: 1</div>
+                        <div class="flex-item flex-item-highlight" style="flex-grow: 2;">grow: 2 ⭐</div>
+                        <div class="flex-item" style="flex-grow: 1;">grow: 1</div>
+                    </div>
+                    <p class="demo-label">flex-basis: kích thước ban đầu — 100px | 200px | 100px</p>
+                    <div class="flex-demo">
+                        <div class="flex-item" style="flex-basis: 100px; flex-grow: 0;">basis: 100px</div>
+                        <div class="flex-item flex-item-highlight" style="flex-basis: 200px; flex-grow: 0;">basis: 200px
+                        </div>
+                        <div class="flex-item" style="flex-basis: 100px; flex-grow: 0;">basis: 100px</div>
+                    </div>
+                    <p class="demo-label">flex shorthand: flex: 1 = grow:1 shrink:1 basis:0%</p>
+                    <div class="flex-demo">
+                        <div class="flex-item" style="flex: 1;">flex: 1</div>
+                        <div class="flex-item flex-item-highlight" style="flex: 2;">flex: 2</div>
+                        <div class="flex-item" style="flex: 1;">flex: 1</div>
+                    </div>
+                    <p class="demo-hint" style="margin-top: 12px;">
+                        💡 <strong>flex: 1</strong> là cách viết nhanh hay dùng nhất!
+                        <code>flex: 1</code> = <code>flex-grow: 1; flex-shrink: 1; flex-basis: 0%;</code>
+                    </p>
+                </div>
+
+                <!-- ===== DEMO: align-self ===== -->
+                <h3>🔍 Demo: align-self — Ghi đè align-items cho riêng 1 item</h3>
+                <div class="demo-area">
+                    <p class="demo-hint">Container có <code>align-items: flex-start</code>, nhưng từng item có thể tự
+                        quyết định vị trí riêng!</p>
+
+                    <div class="flex-demo flex-tall" style="align-items: flex-start;">
+                        <div class="flex-item" style="height:40px">auto<br><small>(theo cha)</small></div>
+                        <div class="flex-item flex-item-highlight" style="align-self: center; height:40px">
+                            center<br><small>align-self</small></div>
+                        <div class="flex-item flex-item-alt" style="align-self: flex-end; height:40px">
+                            flex-end<br><small>align-self</small></div>
+                        <div class="flex-item" style="align-self: stretch;">stretch<br><small>align-self</small></div>
+                    </div>
+                    <p class="demo-hint" style="margin-top: 8px;">↑ Container align-items: flex-start nhưng mỗi item
+                        tự quyết định vị trí riêng bằng align-self!</p>
+                </div>
+
+                <!-- ===== DEMO: order ===== -->
+                <h3>🔍 Demo: order — Thay đổi thứ tự hiển thị</h3>
+                <div class="demo-area">
+                    <p class="demo-hint">Thứ tự trong HTML: A → B → C → D. Nhưng trên màn hình sẽ hiển thị theo
+                        <code>order</code>!
+                    </p>
+
+                    <p class="demo-label">Không dùng order (theo thứ tự HTML)</p>
+                    <div class="flex-demo">
+                        <div class="flex-item">A</div>
+                        <div class="flex-item">B</div>
+                        <div class="flex-item">C</div>
+                        <div class="flex-item">D</div>
+                    </div>
+                    <p class="demo-label">Dùng order: D(order:-1) hiện trước, B(order:2) hiện sau cùng</p>
+                    <div class="flex-demo">
+                        <div class="flex-item" style="order: 0;">A <small>(0)</small></div>
+                        <div class="flex-item flex-item-alt" style="order: 2;">B <small>(order:2)</small></div>
+                        <div class="flex-item" style="order: 0;">C <small>(0)</small></div>
+                        <div class="flex-item flex-item-highlight" style="order: -1;">D <small>(order:-1)</small></div>
+                    </div>
+                    <p class="demo-hint" style="margin-top: 8px;">↑ Thứ tự hiển thị: D(-1) → A(0) → C(0) → B(2).
+                        Số nhỏ hơn = hiển thị trước!</p>
+                </div>
+
+                <!-- ===== DEMO: align-content ===== -->
+                <h3>🔍 Demo: align-content — Căn các hàng (khi wrap)</h3>
+                <div class="demo-area">
+                    <p class="demo-hint">Chỉ có tác dụng khi <code>flex-wrap: wrap</code> VÀ có <strong>nhiều
+                            dòng</strong>. Căn các dòng theo Cross Axis.</p>
+
+                    <p class="demo-label">align-content: flex-start — dồn lên trên</p>
+                    <div class="flex-demo flex-extra-tall" style="flex-wrap: wrap; align-content: flex-start;">
+                        <div class="flex-item" style="flex: 0 0 30%">1</div>
+                        <div class="flex-item" style="flex: 0 0 30%">2</div>
+                        <div class="flex-item" style="flex: 0 0 30%">3</div>
+                        <div class="flex-item" style="flex: 0 0 30%">4</div>
+                        <div class="flex-item" style="flex: 0 0 30%">5</div>
+                        <div class="flex-item" style="flex: 0 0 30%">6</div>
+                    </div>
+                    <p class="demo-label">align-content: center — căn giữa</p>
+                    <div class="flex-demo flex-extra-tall" style="flex-wrap: wrap; align-content: center;">
+                        <div class="flex-item" style="flex: 0 0 30%">1</div>
+                        <div class="flex-item" style="flex: 0 0 30%">2</div>
+                        <div class="flex-item" style="flex: 0 0 30%">3</div>
+                        <div class="flex-item" style="flex: 0 0 30%">4</div>
+                        <div class="flex-item" style="flex: 0 0 30%">5</div>
+                        <div class="flex-item" style="flex: 0 0 30%">6</div>
+                    </div>
+                    <p class="demo-label">align-content: space-between — phân đều các hàng</p>
+                    <div class="flex-demo flex-extra-tall" style="flex-wrap: wrap; align-content: space-between;">
+                        <div class="flex-item" style="flex: 0 0 30%">1</div>
+                        <div class="flex-item" style="flex: 0 0 30%">2</div>
+                        <div class="flex-item" style="flex: 0 0 30%">3</div>
+                        <div class="flex-item" style="flex: 0 0 30%">4</div>
+                        <div class="flex-item" style="flex: 0 0 30%">5</div>
+                        <div class="flex-item" style="flex: 0 0 30%">6</div>
+                    </div>
+                </div>
+
+                <!-- ===== DEMO: Ví dụ thực tế ===== -->
+                <h3>🎯 Ví dụ thực tế: Layout với Flexbox</h3>
+                <div class="demo-area">
+                    <p class="demo-hint">Một ví dụ thực tế: thanh navbar với logo bên trái, menu ở giữa, nút login bên
+                        phải.</p>
+
+                    <div class="flex-navbar-demo">
+                        <div class="flex-nav-logo">🌟 Logo</div>
+                        <div class="flex-nav-menu">
+                            <span>Trang chủ</span>
+                            <span>Sản phẩm</span>
+                            <span>Liên hệ</span>
+                        </div>
+                        <div class="flex-nav-btn">Đăng nhập</div>
+                    </div>
+                    <p class="demo-hint" style="margin-top:8px">↑ Dùng <code>justify-content: space-between</code> để
+                        đẩy 3 nhóm ra 2 đầu và giữa!</p>
+
+                    <p class="demo-hint" style="margin-top: 16px;">Card layout: 3 card chia đều bằng <code>flex:
+                            1</code></p>
+                    <div class="flex-cards-demo">
+                        <div class="flex-card-item">
+                            <div class="flex-card-icon">📱</div>
+                            <strong>Mobile</strong>
+                            <small>Responsive design</small>
+                        </div>
+                        <div class="flex-card-item">
+                            <div class="flex-card-icon">💻</div>
+                            <strong>Desktop</strong>
+                            <small>Full featured</small>
+                        </div>
+                        <div class="flex-card-item">
+                            <div class="flex-card-icon">🎨</div>
+                            <strong>Design</strong>
+                            <small>Beautiful UI</small>
+                        </div>
+                    </div>
+
+                    <p class="demo-hint" style="margin-top: 16px;">Căn giữa hoàn hảo (holy grail centering):
+                        <code>display: flex; justify-content: center; align-items: center;</code>
+                    </p>
+                    <div class="flex-demo" style="justify-content: center; align-items: center; min-height: 120px;">
+                        <div class="flex-item flex-item-highlight" style="padding: 16px 32px; font-size: 1rem;">
+                            🎯 Căn giữa hoàn hảo!
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ===== CODE BLOCK ===== -->
+                <div class="code-block">
+                    <pre><code>/* ===== CONTAINER (cha) ===== */
+.container {
+    display: flex;              /* ⭐ BẮT BUỘC — bật Flexbox */
+    flex-direction: row;        /* ngang (mặc định) hoặc column (dọc) */
+    justify-content: center;    /* căn theo Main Axis (trục chính) */
+    align-items: center;        /* căn theo Cross Axis (trục phụ) */
+    flex-wrap: wrap;            /* tự xuống dòng khi hết chỗ */
+    gap: 12px;                  /* khoảng cách giữa các items */
+    align-content: center;      /* căn các hàng (chỉ khi wrap) */
+}
+
+/* ===== ITEM (con) ===== */
+.item {
+    flex: 1;                    /* chia đều không gian */
+    /* flex: 1 = flex-grow:1 + flex-shrink:1 + flex-basis:0% */
+}
+
+.item-big {
+    flex: 2;                    /* chiếm gấp đôi flex:1 */
+}
+
+.item-fixed {
+    flex: 0 0 200px;            /* KHÔNG grow, KHÔNG shrink, luôn 200px */
+    /* grow:0  shrink:0  basis:200px */
+}
+
+.item-special {
+    align-self: flex-end;       /* tự căn riêng, không theo align-items */
+    order: -1;                  /* hiển thị đầu tiên dù ở cuối HTML */
+}
+
+/* ===== NAVBAR LAYOUT ===== */
+.navbar {
+    display: flex;
+    justify-content: space-between;  /* Logo ← → Menu ← → Login */
+    align-items: center;
+}
+
+/* ===== CĂN GIỮA HOÀN HẢO ===== */
+.center-everything {
+    display: flex;
+    justify-content: center;    /* giữa ngang */
+    align-items: center;        /* giữa dọc */
+    min-height: 100vh;          /* full chiều cao viewport */
+}</code></pre>
+                </div>
+            </section>
+
+            <!-- ==================== 3. GRID ==================== -->
+            <section id="sec-grid" class="card">
+                <h2>3. CSS Grid</h2>
+                <p class="desc">Hệ thống layout 2 chiều (hàng + cột). Mạnh hơn Flexbox khi cần layout phức tạp.</p>
+
+                <div class="prop-table">
+                    <div class="prop-row">
+                        <code>grid-template-columns</code>
+                        <span>Xác định số cột và kích thước (vd: 1fr 1fr 1fr = 3 cột đều nhau)</span>
+                    </div>
+                    <div class="prop-row">
+                        <code>grid-template-rows</code>
+                        <span>Xác định số hàng và kích thước</span>
+                    </div>
+                    <div class="prop-row">
+                        <code>gap</code>
+                        <span>Khoảng cách giữa ô (vd: gap: 10px;)</span>
+                    </div>
+                    <div class="prop-row">
+                        <code>grid-column: span 2;</code>
+                        <span>Phần tử con chiếm 2 cột</span>
+                    </div>
+                    <div class="prop-row">
+                        <code>fr</code>
+                        <span>Đơn vị chia tỷ lệ (1fr 2fr = cột 2 gấp đôi cột 1)</span>
+                    </div>
+                </div>
+
+                <h3>🔍 Demo: Grid 3 cột</h3>
+                <div class="demo-area">
+                    <div class="grid-demo">
+                        <div class="grid-item">1</div>
+                        <div class="grid-item">2</div>
+                        <div class="grid-item">3</div>
+                        <div class="grid-item grid-span-2">4 (span 2 cột)</div>
+                        <div class="grid-item">5</div>
+                    </div>
+                </div>
+
+                <div class="code-block">
+                    <pre><code>.container {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;  /* 3 cột đều nhau */
+    gap: 10px;
+}
+
+.item-wide {
+    grid-column: span 2;  /* chiếm 2 cột */
+}</code></pre>
+                </div>
+            </section>
+
+            <!-- ==================== 4. POSITION ==================== -->
+            <section id="sec-position" class="card">
+                <h2>4. position</h2>
+                <p class="desc">Xác định cách phần tử được đặt trên trang. Kết hợp với top, right, bottom, left.</p>
+
+                <div class="prop-table">
+                    <div class="prop-row">
+                        <code>static</code>
+                        <span>Mặc định — theo luồng bình thường, top/left không có tác dụng</span>
+                    </div>
+                    <div class="prop-row">
+                        <code>relative</code>
+                        <span>Vị trí tương đối so với <strong>chính nó</strong>. Vẫn chiếm không gian gốc</span>
+                    </div>
+                    <div class="prop-row">
+                        <code>absolute</code>
+                        <span>Vị trí tuyệt đối so với <strong>phần tử cha có position != static</strong>. Thoát
+                            luồng</span>
+                    </div>
+                    <div class="prop-row">
+                        <code>fixed</code>
+                        <span>Cố định trên màn hình, không di chuyển khi cuộn trang</span>
+                    </div>
+                    <div class="prop-row">
+                        <code>sticky</code>
+                        <span>Kết hợp relative + fixed: "dính" khi cuộn tới 1 vị trí</span>
+                    </div>
+                </div>
+
+                <h3>🔍 Demo 1: static, relative, absolute</h3>
+                <div class="demo-area">
+                    <div class="pos-container">
+                        <div class="pos-static">static (mặc định)</div>
+                        <div class="pos-relative">relative (dời 20px xuống-phải)
+                            <div class="pos-ghost">← vị trí gốc (vẫn chiếm chỗ)</div>
+                        </div>
+                        <div class="pos-absolute">absolute (góc phải-trên)</div>
+                    </div>
+                    <p class="demo-hint">📌 relative dời phần tử nhưng vẫn giữ chỗ gốc. absolute thoát luồng hoàn toàn!
+                    </p>
+                </div>
+
+                <!-- Demo: Sticky -->
+                <h3>🔍 Demo 2: position: sticky — Dính khi cuộn!</h3>
+                <div class="demo-area">
+                    <p class="demo-label">⬇️ Cuộn trong khung bên dưới để thấy header "dính" lại khi cuộn qua</p>
+                    <div class="pos-sticky-scroll">
+                        <div class="pos-sticky-header">📌 Tôi là sticky header (top: 0) — cuộn xuống thử!</div>
+                        <div class="pos-scroll-content">
+                            <p>Nội dung bình thường phía trên...</p>
+                            <p>Khi bạn cuộn xuống, sticky header sẽ "dính" ở top: 0 của container.</p>
+                            <p>Đây là cách navbar "dính" trên trang web hoạt động!</p>
+                            <p>Sticky = relative + fixed: bình thường thì ở vị trí gốc, khi cuộn qua thì dính lại.</p>
+                            <p>⚠️ Sticky cần parent có height đủ lớn để cuộn.</p>
+                            <p>Nội dung tiếp tục...</p>
+                            <p>Và thêm nữa để bạn có thể cuộn...</p>
+                            <p>Gần hết rồi...</p>
+                            <p>🎉 Cuối cùng! Cuộn lên lại thử nhé.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Demo: Fixed -->
+                <h3>🔍 Demo 3: position: fixed — Cố định trên màn hình!</h3>
+                <div class="demo-area">
+                    <p class="demo-label">🖥️ Fixed = luôn cố định trên viewport, không di chuyển khi cuộn trang</p>
+                    <div class="pos-fixed-sim">
+                        <div class="pos-fixed-viewport">
+                            <div class="pos-fixed-navbar">🔒 fixed navbar (top: 0)</div>
+                            <div class="pos-fixed-scroll-area">
+                                <p>Nội dung trang web...</p>
+                                <p>Cuộn xuống — navbar vẫn ở trên!</p>
+                                <p>Fixed KHÔNG chiếm không gian trong luồng.</p>
+                                <p>Thường dùng cho: navbar, nút "Back to top", chat widget.</p>
+                                <p>⚠️ Fixed dựa theo viewport (cửa sổ trình duyệt).</p>
+                                <p>Khác với absolute dựa theo cha có position.</p>
+                                <p>Cuộn tiếp...</p>
+                                <p>🎉 Navbar vẫn ở trên đúng không?</p>
+                            </div>
+                            <div class="pos-fixed-btn">↑ TOP</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Demo: Relative + Absolute thực tế -->
+                <h3>🔍 Demo 4: Cách dùng relative + absolute thực tế</h3>
+                <div class="demo-area">
+                    <p class="demo-label">💡 Pattern phổ biến: cha relative + con absolute = đặt con ở bất kỳ đâu trong
+                        cha</p>
+                    <div class="pos-practical-demos">
+                        <!-- Badge trên avatar -->
+                        <div class="pos-use-case">
+                            <p class="demo-hint">Badge trên avatar:</p>
+                            <div class="pos-avatar-wrap">
+                                <div class="pos-avatar">👤</div>
+                                <div class="pos-badge">3</div>
+                            </div>
+                        </div>
+                        <!-- Overlay text trên ảnh -->
+                        <div class="pos-use-case">
+                            <p class="demo-hint">Overlay text trên hình:</p>
+                            <div class="pos-img-wrap">
+                                <div class="pos-fake-img">🖼️ Hình ảnh</div>
+                                <div class="pos-overlay">Overlay text</div>
+                            </div>
+                        </div>
+                        <!-- Close button -->
+                        <div class="pos-use-case">
+                            <p class="demo-hint">Nút đóng (close):</p>
+                            <div class="pos-card-wrap">
+                                <div class="pos-card-content">Card content</div>
+                                <div class="pos-close-btn">✕</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="code-block">
+                    <pre><code>/* Relative: dời so với vị trí gốc, VẪN CHIẾM CHỖ GỐC */
+.box { position: relative; top: 20px; left: 20px; }
+
+/* Absolute: vị trí so với cha (cha phải có position != static) */
+.parent { position: relative; }   /* ← bắt buộc! */
+.child  { position: absolute; top: 0; right: 0; }
+
+/* Fixed: cố định trên viewport, KHÔNG di chuyển khi cuộn */
+.navbar { position: fixed; top: 0; left: 0; width: 100%; z-index: 999; }
+
+/* Sticky: relative bình thường → dính khi cuộn tới vị trí */
+.header { position: sticky; top: 0; }
+/* ⚠️ Sticky cần: parent có height, và top/bottom được set */
+
+/* Pattern phổ biến: Badge trên avatar */
+.avatar-wrap { position: relative; }
+.badge {
+    position: absolute;
+    top: -5px; right: -5px;
+    /* → badge nằm góc trên-phải của avatar */
+}</code></pre>
+                </div>
+            </section>
+
+            <!-- ==================== 5. BOX MODEL ==================== -->
+            <section id="sec-box-model" class="card">
+                <h2>5. Box Model</h2>
+                <p class="desc">Mọi phần tử HTML đều là một "hộp" gồm 4 lớp: Content → Padding → Border → Margin.</p>
+
+                <div class="prop-table">
+                    <div class="prop-row">
+                        <code>width / height</code>
+                        <span>Kích thước vùng <strong>content</strong></span>
+                    </div>
+                    <div class="prop-row">
+                        <code>padding</code>
+                        <span>Khoảng đệm <strong>bên trong</strong> (giữa content và border)</span>
+                    </div>
+                    <div class="prop-row">
+                        <code>border</code>
+                        <span>Viền bao quanh phần tử</span>
+                    </div>
+                    <div class="prop-row">
+                        <code>margin</code>
+                        <span>Khoảng cách <strong>bên ngoài</strong> (giữa phần tử này với phần tử khác)</span>
+                    </div>
+                    <div class="prop-row">
+                        <code>box-sizing: border-box;</code>
+                        <span>⭐ Width/height sẽ <strong>bao gồm</strong> padding + border (rất nên dùng!)</span>
+                    </div>
+                </div>
+
+                <h3>🔍 Demo: Box Model trực quan</h3>
+                <div class="demo-area">
+                    <div class="box-model-demo">
+                        <div class="bm-margin">
+                            <span class="bm-label">margin: 20px</span>
+                            <div class="bm-border">
+                                <span class="bm-label">border: 4px</span>
+                                <div class="bm-padding">
+                                    <span class="bm-label">padding: 20px</span>
+                                    <div class="bm-content">
+                                        Content
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="code-block">
+                    <pre><code>/* Luôn dùng border-box cho dễ tính kích thước */
+* { box-sizing: border-box; }
+
+.box {
+    width: 200px;       /* tổng width = 200px (gồm cả padding + border) */
+    padding: 20px;      /* đệm bên trong */
+    border: 2px solid;  /* viền */
+    margin: 10px;       /* cách phần tử khác */
+}</code></pre>
+                </div>
+            </section>
+
+            <!-- ==================== 6. MÀU SẮC & GRADIENT ==================== -->
+            <section id="sec-colors" class="card">
+                <h2>6. Màu Sắc & Gradient</h2>
+                <p class="desc">Các cách khai báo màu trong CSS và cách tạo gradient.</p>
+
+                <div class="prop-table">
+                    <div class="prop-row">
+                        <code>color: red;</code>
+                        <span>Tên màu (red, blue, coral, tomato...)</span>
+                    </div>
+                    <div class="prop-row">
+                        <code>color: #ff6b6b;</code>
+                        <span>Mã HEX (6 ký tự hoặc 3 ký tự rút gọn)</span>
+                    </div>
+                    <div class="prop-row">
+                        <code>color: rgb(255, 107, 107);</code>
+                        <span>RGB (0-255 cho mỗi kênh Red, Green, Blue)</span>
+                    </div>
+                    <div class="prop-row">
+                        <code>color: rgba(255, 107, 107, 0.5);</code>
+                        <span>RGBA — thêm Alpha (độ trong suốt: 0 = trong, 1 = đặc)</span>
+                    </div>
+                    <div class="prop-row">
+                        <code>color: hsl(0, 80%, 70%);</code>
+                        <span>HSL (Hue 0-360°, Saturation %, Lightness %)</span>
+                    </div>
+                </div>
+
+                <h3>🔍 Demo: Gradient</h3>
+                <div class="demo-area">
+                    <div class="gradient-demos">
+                        <div class="grad-box grad-linear">
+                            <span>linear-gradient</span>
+                        </div>
+                        <div class="grad-box grad-radial">
+                            <span>radial-gradient</span>
+                        </div>
+                        <div class="grad-box grad-conic">
+                            <span>conic-gradient</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="code-block">
+                    <pre><code>/* Linear gradient: theo hướng */
+background: linear-gradient(135deg, #667eea, #764ba2);
+
+/* Radial gradient: từ tâm ra (như cái bạn dùng trong Gallery!) */
+background: radial-gradient(circle at center, rgb(206, 17, 159), black);
+
+/* Conic gradient: xoay tròn */
+background: conic-gradient(red, yellow, green, blue, red);</code></pre>
+                </div>
+            </section>
+
+            <!-- ==================== 7. TYPOGRAPHY ==================== -->
+            <section id="sec-typography" class="card">
+                <h2>7. Typography (Chữ)</h2>
+                <p class="desc">Kiểm soát font chữ, kích thước, độ đậm, khoảng cách và căn chỉnh văn bản.</p>
+
+                <div class="prop-table">
+                    <div class="prop-row">
+                        <code>font-family</code>
+                        <span>Loại font: 'Inter', 'Arial', sans-serif</span>
+                    </div>
+                    <div class="prop-row">
+                        <code>font-size</code>
+                        <span>Cỡ chữ: px, em, rem, vw (vd: 2.5rem = 2.5 × 16px = 40px)</span>
+                    </div>
+                    <div class="prop-row">
+                        <code>font-weight</code>
+                        <span>Độ đậm: normal(400) | <strong>bold(700)</strong> | 100~900</span>
+                    </div>
+                    <div class="prop-row">
+                        <code>letter-spacing</code>
+                        <span>Khoảng cách giữa các chữ cái</span>
+                    </div>
+                    <div class="prop-row">
+                        <code>line-height</code>
+                        <span>Chiều cao dòng (vd: 1.6 = 1.6 lần font-size)</span>
+                    </div>
+                    <div class="prop-row">
+                        <code>text-align</code>
+                        <span>Căn chữ: left | center | right | justify</span>
+                    </div>
+                    <div class="prop-row">
+                        <code>text-transform</code>
+                        <span>uppercase (IN HOA) | lowercase | capitalize</span>
+                    </div>
+                    <div class="prop-row">
+                        <code>text-decoration</code>
+                        <span>none | underline | line-through | overline</span>
+                    </div>
+                </div>
+
+                <h3>🔍 Demo</h3>
+                <div class="demo-area">
+                    <p class="typo-demo typo-1">font-size: 2rem; font-weight: 900;</p>
+                    <p class="typo-demo typo-2">letter-spacing: 8px; text-transform: uppercase;</p>
+                    <p class="typo-demo typo-3">text-decoration: line-through; opacity: 0.5;</p>
+                    <p class="typo-demo typo-4">font-style: italic; text-align: right;</p>
+                </div>
+
+                <div class="code-block">
+                    <pre><code>h1 {
+    font-family: 'Inter', sans-serif;
+    font-size: 5rem;          /* 5 × 16 = 80px */
+    font-weight: bold;        /* chữ đậm */
+    letter-spacing: 3px;      /* cách giữa các chữ */
+    text-transform: uppercase; /* IN HOA */
+    text-shadow: 0 0 15px rgba(255,0,0,0.5); /* bóng chữ */
+}</code></pre>
+                </div>
+            </section>
+
+            <!-- ==================== 8. TRANSFORM ==================== -->
+            <section id="sec-transform" class="card">
+                <h2>8. Transform</h2>
+                <p class="desc">Biến đổi hình dạng phần tử: xoay, phóng to, di chuyển, nghiêng — <strong>không ảnh hưởng
+                        layout</strong>.</p>
+
+                <div class="prop-table">
+                    <div class="prop-row">
+                        <code>translate(x, y)</code>
+                        <span>Di chuyển phần tử (vd: translate(50px, 20px))</span>
+                    </div>
+                    <div class="prop-row">
+                        <code>scale(n)</code>
+                        <span>Phóng to/thu nhỏ (scale(1.5) = phóng 150%)</span>
+                    </div>
+                    <div class="prop-row">
+                        <code>rotate(deg)</code>
+                        <span>Xoay (rotate(45deg) = xoay 45°)</span>
+                    </div>
+                    <div class="prop-row">
+                        <code>skew(x, y)</code>
+                        <span>Nghiêng (skewX(20deg))</span>
+                    </div>
+                </div>
+
+                <h3>🔍 Demo (hover để thấy hiệu ứng)</h3>
+                <div class="demo-area">
+                    <div class="transform-demos">
+                        <div class="tf-box tf-translate">translate<br><small>hover me!</small></div>
+                        <div class="tf-box tf-scale">scale<br><small>hover me!</small></div>
+                        <div class="tf-box tf-rotate">rotate<br><small>hover me!</small></div>
+                        <div class="tf-box tf-skew">skew<br><small>hover me!</small></div>
+                    </div>
+                </div>
+
+                <div class="code-block">
+                    <pre><code>/* Kết hợp nhiều transform */
+.box:hover {
+    transform: scale(1.1) rotate(5deg) translateY(-10px);
+}
+
+/* Dùng trong Gallery: phóng to ảnh khi hover */
+.photo-card img {
+    transform: scale(1.1);  /* phóng sẵn 110% */
+}
+.photo-card:hover img {
+    transform: scale(1);    /* trả về 100% → tạo hiệu ứng zoom-out */
+}</code></pre>
+                </div>
+            </section>
+
+            <!-- ==================== 9. TRANSITION ==================== -->
+            <section id="sec-transition" class="card">
+                <h2>9. Transition</h2>
+                <p class="desc">Tạo hiệu ứng chuyển đổi mượt mà khi thuộc tính CSS thay đổi (vd: hover).</p>
+
+                <div class="prop-table">
+                    <div class="prop-row">
+                        <code>transition-property</code>
+                        <span>Thuộc tính cần chuyển đổi (all, background, transform...)</span>
+                    </div>
+                    <div class="prop-row">
+                        <code>transition-duration</code>
+                        <span>Thời gian (0.3s, 500ms...)</span>
+                    </div>
+                    <div class="prop-row">
+                        <code>transition-timing-function</code>
+                        <span>Tốc độ: ease | linear | ease-in-out | cubic-bezier(...)</span>
+                    </div>
+                    <div class="prop-row">
+                        <code>Viết tắt</code>
+                        <span>transition: all 0.3s ease;</span>
+                    </div>
+                </div>
+
+                <h3>🔍 Demo: So sánh timing function (hover!)</h3>
+                <div class="demo-area">
+                    <div class="transition-demos">
+                        <div class="tr-track">
+                            <span class="tr-label">ease</span>
+                            <div class="tr-ball tr-ease"></div>
+                        </div>
+                        <div class="tr-track">
+                            <span class="tr-label">linear</span>
+                            <div class="tr-ball tr-linear"></div>
+                        </div>
+                        <div class="tr-track">
+                            <span class="tr-label">ease-in-out</span>
+                            <div class="tr-ball tr-ease-in-out"></div>
+                        </div>
+                        <div class="tr-track">
+                            <span class="tr-label">cubic-bezier</span>
+                            <div class="tr-ball tr-cubic"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="code-block">
+                    <pre><code>/* Transition mượt trong Gallery */
+.photo-card {
+    transition: flex 0.8s cubic-bezier(0.25, 1, 0.3, 1);
+}
+/* cubic-bezier(0.25, 1, 0.3, 1) → vào chậm, ra nhanh, rất mượt! */
+
+/* Transition cơ bản */
+.button {
+    background: #333;
+    transition: background 0.3s ease, transform 0.3s ease;
+}
+.button:hover {
+    background: #e91e63;
+    transform: scale(1.05);
+}</code></pre>
+                </div>
+            </section>
+
+            <!-- ==================== 10. ANIMATION ==================== -->
+            <section id="sec-animation" class="card">
+                <h2>10. Animation</h2>
+                <p class="desc">Tạo animation tự chạy, không cần hover. Dùng <strong>@keyframes</strong> để khai báo các
+                    bước, rồi gán animation cho phần tử.
+                </p>
+
+                <!-- ===== BẢNG @keyframes ===== -->
+                <h3>🎬 @keyframes — Khai báo animation</h3>
+                <div class="prop-table">
+                    <div class="prop-row">
+                        <code>@keyframes tên { }</code>
+                        <span>Khai báo animation: dùng <strong>from/to</strong> hoặc <strong>0%/50%/100%</strong></span>
+                    </div>
+                </div>
+                <div class="code-block" style="margin-top:10px;">
+                    <pre><code>/* Cách 1: from → to */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+/* Cách 2: % → nhiều bước hơn */
+@keyframes bounce {
+    0%   { transform: translateY(0); }
+    50%  { transform: translateY(-30px); }
+    100% { transform: translateY(0); }
+}</code></pre>
+                </div>
+
+                <!-- ===== BẢNG THUỘC TÍNH ANIMATION ===== -->
+                <h3>⚙️ Tất cả thuộc tính Animation</h3>
+                <div class="prop-table">
+                    <div class="prop-row header-row">
+                        <code>Thuộc tính</code>
+                        <span>Giải thích</span>
+                    </div>
+                    <div class="prop-row">
+                        <code>animation-name</code>
+                        <span>Tên @keyframes cần chạy (vd: <code>bounce</code>, <code>fadeIn</code>)</span>
+                    </div>
+                    <div class="prop-row">
+                        <code>animation-duration</code>
+                        <span>Thời gian 1 chu kỳ: <strong>2s</strong>, 500ms... (bắt buộc!)</span>
+                    </div>
+                    <div class="prop-row">
+                        <code>animation-timing-function</code>
+                        <span>Tốc độ: <strong>ease</strong> (mặc định) | linear | ease-in | ease-out | ease-in-out |
+                            cubic-bezier(...)</span>
+                    </div>
+                    <div class="prop-row">
+                        <code>animation-delay</code>
+                        <span>Chờ bao lâu trước khi bắt đầu: 0s (mặc định) | 1s | 0.5s...</span>
+                    </div>
+                    <div class="prop-row">
+                        <code>animation-iteration-count</code>
+                        <span>Số lần lặp: <strong>1</strong> (mặc định) | 3 | <strong>infinite</strong> (lặp mãi)</span>
+                    </div>
+                    <div class="prop-row">
+                        <code>animation-direction</code>
+                        <span><strong>normal</strong> (0→100%) | <strong>reverse</strong> (100→0%) |
+                            <strong>alternate</strong> (qua lại) | alternate-reverse</span>
+                    </div>
+                    <div class="prop-row">
+                        <code>animation-fill-mode</code>
+                        <span><strong>none</strong> (mặc định) | <strong>forwards</strong> (giữ trạng thái cuối) |
+                            <strong>backwards</strong> (áp dụng trạng thái đầu khi delay) | both</span>
+                    </div>
+                    <div class="prop-row">
+                        <code>animation-play-state</code>
+                        <span><strong>running</strong> (đang chạy) | <strong>paused</strong> (tạm dừng — dùng để pause
+                            khi hover!)</span>
+                    </div>
+                    <div class="prop-row">
+                        <code>animation-composition</code>
+                        <span><strong>replace</strong> (thay thế) | add (cộng thêm) | accumulate — cách kết hợp nhiều
+                            animation</span>
+                    </div>
+                    <div class="prop-row">
+                        <code>animation (shorthand)</code>
+                        <span>Viết tắt:
+                            <code>animation: tên duration timing delay count direction fill-mode;</code></span>
+                    </div>
+                </div>
+
+                <!-- ===== DEMO 1: CÁC ANIMATION CƠ BẢN ===== -->
+                <h3>🔍 Demo 1: Các animation cơ bản</h3>
+                <div class="demo-area">
+                    <div class="anim-demos">
+                        <div class="anim-box anim-bounce">bounce<br><small>alternate</small></div>
+                        <div class="anim-box anim-spin">spin<br><small>linear</small></div>
+                        <div class="anim-box anim-pulse">pulse<br><small>ease-in-out</small></div>
+                        <div class="anim-box anim-slide">slide<br><small>alternate</small></div>
+                    </div>
+                </div>
+
+                <!-- ===== DEMO 2: animation-delay ===== -->
+                <h3>🔍 Demo 2: animation-delay — Hiệu ứng "lần lượt"</h3>
+                <div class="demo-area">
+                    <p class="demo-label">⏱️ Mỗi ô có delay khác nhau → tạo hiệu ứng domino/wave</p>
+                    <div class="anim-delay-demos">
+                        <div class="anim-box anim-delay-item anim-delay-0">0s</div>
+                        <div class="anim-box anim-delay-item anim-delay-1">0.2s</div>
+                        <div class="anim-box anim-delay-item anim-delay-2">0.4s</div>
+                        <div class="anim-box anim-delay-item anim-delay-3">0.6s</div>
+                        <div class="anim-box anim-delay-item anim-delay-4">0.8s</div>
+                    </div>
+                </div>
+
+                <!-- ===== DEMO 3: animation-direction ===== -->
+                <h3>🔍 Demo 3: animation-direction — So sánh hướng chạy</h3>
+                <div class="demo-area">
+                    <div class="anim-direction-demos">
+                        <div class="anim-dir-row">
+                            <span class="anim-dir-label">normal<br><small>0%→100%</small></span>
+                            <div class="anim-dir-track">
+                                <div class="anim-dir-ball anim-dir-normal"></div>
+                            </div>
+                        </div>
+                        <div class="anim-dir-row">
+                            <span class="anim-dir-label">reverse<br><small>100%→0%</small></span>
+                            <div class="anim-dir-track">
+                                <div class="anim-dir-ball anim-dir-reverse"></div>
+                            </div>
+                        </div>
+                        <div class="anim-dir-row">
+                            <span class="anim-dir-label">alternate<br><small>qua lại</small></span>
+                            <div class="anim-dir-track">
+                                <div class="anim-dir-ball anim-dir-alternate"></div>
+                            </div>
+                        </div>
+                        <div class="anim-dir-row">
+                            <span class="anim-dir-label">alt-reverse<br><small>lại qua</small></span>
+                            <div class="anim-dir-track">
+                                <div class="anim-dir-ball anim-dir-alt-reverse"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ===== DEMO 4: animation-fill-mode ===== -->
+                <h3>🔍 Demo 4: animation-fill-mode — Giữ trạng thái sau animation</h3>
+                <div class="demo-area">
+                    <p class="demo-label">🎯 Animation chạy 1 lần (iteration-count: 1) với delay 1s. Quan sát trạng thái
+                        trước/sau:</p>
+                    <div class="anim-fill-demos">
+                        <div class="anim-fill-col">
+                            <div class="anim-box anim-fill-none">none</div>
+                            <small class="demo-hint">Về lại vị trí gốc sau khi chạy xong</small>
+                        </div>
+                        <div class="anim-fill-col">
+                            <div class="anim-box anim-fill-forwards">forwards</div>
+                            <small class="demo-hint">Giữ trạng thái cuối (100%)</small>
+                        </div>
+                        <div class="anim-fill-col">
+                            <div class="anim-box anim-fill-backwards">backwards</div>
+                            <small class="demo-hint">Áp dụng trạng thái đầu (0%) ngay khi delay</small>
+                        </div>
+                        <div class="anim-fill-col">
+                            <div class="anim-box anim-fill-both">both</div>
+                            <small class="demo-hint">forwards + backwards</small>
+                        </div>
+                    </div>
+                    <button class="anim-restart-btn" onclick="restartFillDemo()">🔄 Chạy lại demo</button>
+                </div>
+
+                <!-- ===== DEMO 5: animation-play-state ===== -->
+                <h3>🔍 Demo 5: animation-play-state — Tạm dừng / tiếp tục</h3>
+                <div class="demo-area">
+                    <p class="demo-label">🖱️ Hover vào ô để PAUSE animation, bỏ hover để RESUME!</p>
+                    <div class="anim-demos">
+                        <div class="anim-box anim-play-state-demo anim-spin">hover<br>to pause</div>
+                        <div class="anim-box anim-play-state-demo anim-bounce">hover<br>to pause</div>
+                        <div class="anim-box anim-play-state-demo anim-pulse">hover<br>to pause</div>
+                    </div>
+                </div>
+
+                <!-- ===== CODE TỔNG HỢP ===== -->
+                <div class="code-block">
+                    <pre><code>/* === @keyframes: khai báo animation === */
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-30px); }
+}
+
+/* === Shorthand: viết tắt tất cả trong 1 dòng === */
+.ball {
+    animation: bounce 1s ease 0s infinite alternate forwards;
+    /*         name   dur  timing delay count   dir    fill */
+}
+
+/* === Tách riêng từng thuộc tính === */
+.box {
+    animation-name: bounce;
+    animation-duration: 1s;
+    animation-timing-function: ease;
+    animation-delay: 0.5s;            /* chờ 0.5s rồi mới chạy */
+    animation-iteration-count: infinite; /* lặp mãi */
+    animation-direction: alternate;   /* qua lại */
+    animation-fill-mode: forwards;    /* giữ trạng thái cuối */
+    animation-play-state: running;    /* running | paused */
+}
+
+/* === Pause khi hover (hay dùng!) === */
+.box:hover {
+    animation-play-state: paused;
+}
+
+/* === Delay "domino" cho nhiều phần tử === */
+.item:nth-child(1) { animation-delay: 0s; }
+.item:nth-child(2) { animation-delay: 0.2s; }
+.item:nth-child(3) { animation-delay: 0.4s; }
+/* → tạo hiệu ứng wave/domino */</code></pre>
+                </div>
+            </section>
+
+            <!-- ==================== 11. PSEUDO ==================== -->
+            <section id="sec-pseudo" class="card">
+                <h2>11. Pseudo-class & Pseudo-element</h2>
+                <p class="desc">Chọn phần tử theo trạng thái (:hover) hoặc tạo nội dung ảo (::before).</p>
+
+                <div class="prop-table">
+                    <div class="prop-row header-row">
+                        <code>Pseudo-class (:)</code>
+                        <span>Chọn theo <strong>trạng thái</strong></span>
+                    </div>
+                    <div class="prop-row">
+                        <code>:hover</code>
+                        <span>Khi rê chuột vào</span>
+                    </div>
+                    <div class="prop-row">
+                        <code>:active</code>
+                        <span>Khi đang click/nhấn</span>
+                    </div>
+                    <div class="prop-row">
+                        <code>:focus</code>
+                        <span>Khi phần tử được focus (input đang gõ)</span>
+                    </div>
+                    <div class="prop-row">
+                        <code>:first-child</code>
+                        <span>Phần tử con đầu tiên</span>
+                    </div>
+                    <div class="prop-row">
+                        <code>:nth-child(n)</code>
+                        <span>Con thứ n (odd = lẻ, even = chẵn, 3n = mỗi 3 cái)</span>
+                    </div>
+                    <div class="prop-row">
+                        <code>:not(.class)</code>
+                        <span>Tất cả TRỪ .class (dùng trong Gallery!)</span>
+                    </div>
+                    <div class="prop-row header-row">
+                        <code>Pseudo-element (::)</code>
+                        <span>Tạo <strong>nội dung ảo</strong></span>
+                    </div>
+                    <div class="prop-row">
+                        <code>::before</code>
+                        <span>Chèn nội dung trước phần tử</span>
+                    </div>
+                    <div class="prop-row">
+                        <code>::after</code>
+                        <span>Chèn nội dung sau phần tử</span>
+                    </div>
+                </div>
+
+                <h3>🔍 Demo: :hover + :not() (giống Gallery!)</h3>
+                <div class="demo-area">
+                    <div class="pseudo-demo">
+                        <div class="ps-box">1</div>
+                        <div class="ps-box">2</div>
+                        <div class="ps-box">3</div>
+                        <div class="ps-box">4</div>
+                    </div>
+                    <p class="demo-label">↑ Hover 1 ô → các ô khác mờ đi (giống Gallery của bạn!)</p>
+                </div>
+
+                <div class="code-block">
+                    <pre><code>/* Gallery: khi hover container, ô KHÔNG hover sẽ mờ */
+.gallery:hover .photo-card:not(:hover) {
+    flex: 0.4;
+    opacity: 0.6;
+}
+
+/* ::before tạo nhãn "NEW" */
+.badge::before {
+    content: "NEW";
+    background: red;
+    color: white;
+    padding: 2px 8px;
+}</code></pre>
+                </div>
+            </section>
+
+            <!-- ==================== 12. RESPONSIVE ==================== -->
+            <section id="sec-responsive" class="card">
+                <h2>12. Responsive (Media Query)</h2>
+                <p class="desc">Thay đổi giao diện theo kích thước màn hình (điện thoại, tablet, desktop).</p>
+
+                <div class="prop-table">
+                    <div class="prop-row">
+                        <code>@media (max-width: 768px)</code>
+                        <span>Áp dụng khi màn hình ≤ 768px (tablet trở xuống)</span>
+                    </div>
+                    <div class="prop-row">
+                        <code>@media (max-width: 480px)</code>
+                        <span>Áp dụng khi màn hình ≤ 480px (điện thoại)</span>
+                    </div>
+                    <div class="prop-row">
+                        <code>@media (min-width: 1024px)</code>
+                        <span>Áp dụng khi màn hình ≥ 1024px (desktop)</span>
+                    </div>
+                </div>
+
+                <div class="prop-table" style="margin-top: 15px;">
+                    <div class="prop-row header-row">
+                        <code>Đơn vị responsive</code>
+                        <span>Giải thích</span>
+                    </div>
+                    <div class="prop-row">
+                        <code>vw / vh</code>
+                        <span>% chiều rộng / cao viewport (100vw = full màn hình)</span>
+                    </div>
+                    <div class="prop-row">
+                        <code>rem</code>
+                        <span>Relative to root (1rem = 16px mặc định)</span>
+                    </div>
+                    <div class="prop-row">
+                        <code>em</code>
+                        <span>Relative to parent (1em = font-size của cha)</span>
+                    </div>
+                    <div class="prop-row">
+                        <code>%</code>
+                        <span>Phần trăm so với phần tử cha</span>
+                    </div>
+                </div>
+
+                <div class="code-block">
+                    <pre><code>/* Desktop: 3 cột */
+.grid { grid-template-columns: 1fr 1fr 1fr; }
+
+/* Tablet: 2 cột */
+@media (max-width: 768px) {
+    .grid { grid-template-columns: 1fr 1fr; }
+}
+
+/* Phone: 1 cột */
+@media (max-width: 480px) {
+    .grid { grid-template-columns: 1fr; }
+}</code></pre>
+                </div>
+            </section>
+
+            <!-- ==================== 13. OVERFLOW ==================== -->
+            <section id="sec-overflow" class="card">
+                <h2>13. Overflow</h2>
+                <p class="desc">Kiểm soát khi nội dung tràn ra ngoài phần tử (dùng trong Gallery để ẩn phần ảnh bị
+                    zoom).
+                </p>
+
+                <div class="prop-table">
+                    <div class="prop-row">
+                        <code>overflow: visible;</code>
+                        <span>Mặc định — nội dung tràn ra ngoài, không cắt</span>
+                    </div>
+                    <div class="prop-row">
+                        <code>overflow: hidden;</code>
+                        <span>⭐ Cắt bỏ phần tràn (dùng trong Gallery!)</span>
+                    </div>
+                    <div class="prop-row">
+                        <code>overflow: scroll;</code>
+                        <span>Hiện thanh cuộn (luôn luôn)</span>
+                    </div>
+                    <div class="prop-row">
+                        <code>overflow: auto;</code>
+                        <span>Hiện thanh cuộn chỉ khi cần</span>
+                    </div>
+                </div>
+
+                <h3>🔍 Demo</h3>
+                <div class="demo-area">
+                    <div class="overflow-demos">
+                        <div>
+                            <p class="demo-label">overflow: visible</p>
+                            <div class="ov-box ov-visible">
+                                <div class="ov-inner">Nội dung tràn ra ngoài!</div>
+                            </div>
+                        </div>
+                        <div>
+                            <p class="demo-label">overflow: hidden</p>
+                            <div class="ov-box ov-hidden">
+                                <div class="ov-inner">Nội dung bị cắt!</div>
+                            </div>
+                        </div>
+                        <div>
+                            <p class="demo-label">overflow: auto</p>
+                            <div class="ov-box ov-auto">
+                                <div class="ov-inner">Nội dung có thanh cuộn khi cần!</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="code-block">
+                    <pre><code>/* Gallery: ẩn phần ảnh bị zoom ra ngoài */
+.photo-card {
+    overflow: hidden;     /* cắt phần thừa */
+    border-radius: 10px;  /* bo góc */
+}
+
+.photo-card img {
+    transform: scale(1.1);  /* ảnh zoom 110% → phần tràn bị ẩn */
+}</code></pre>
+                </div>
+            </section>
+
+            <!-- ==================== 14. OPACITY & VISIBILITY ==================== -->
+            <section id="sec-opacity-visibility" class="card">
+                <h2>14. Opacity & Visibility</h2>
+                <p class="desc">Kiểm soát độ trong suốt và hiển thị/ẩn phần tử.</p>
+
+                <div class="prop-table">
+                    <div class="prop-row">
+                        <code>opacity: 1;</code>
+                        <span>Hoàn toàn hiện (mặc định)</span>
+                    </div>
+                    <div class="prop-row">
+                        <code>opacity: 0.5;</code>
+                        <span>Mờ 50% (vẫn chiếm không gian, vẫn click được)</span>
+                    </div>
+                    <div class="prop-row">
+                        <code>opacity: 0;</code>
+                        <span>Trong suốt hoàn toàn (vẫn chiếm không gian!)</span>
+                    </div>
+                    <div class="prop-row">
+                        <code>visibility: hidden;</code>
+                        <span>Ẩn nhưng vẫn chiếm không gian (không click được)</span>
+                    </div>
+                    <div class="prop-row">
+                        <code>display: none;</code>
+                        <span>Ẩn hoàn toàn + không chiếm không gian</span>
+                    </div>
+                </div>
+
+                <h3>🔍 Demo</h3>
+                <div class="demo-area">
+                    <div class="opacity-demos">
+                        <div class="op-box" style="opacity: 1;">opacity: 1</div>
+                        <div class="op-box" style="opacity: 0.7;">opacity: 0.7</div>
+                        <div class="op-box" style="opacity: 0.4;">opacity: 0.4</div>
+                        <div class="op-box" style="opacity: 0.1;">opacity: 0.1</div>
+                    </div>
+                </div>
+
+                <div class="code-block">
+                    <pre><code>/* Gallery: ô không hover thì mờ đi */
+.gallery:hover .photo-card:not(:hover) {
+    opacity: 0.6;   /* mờ 40% → tập trung vào ô đang hover */
+}</code></pre>
+                </div>
+            </section>
+
+            <!-- ==================== 15. SHADOW ==================== -->
+            <section id="sec-shadow" class="card">
+                <h2>15. Box Shadow & Text Shadow</h2>
+                <p class="desc">Thêm bóng đổ cho phần tử hoặc chữ, tạo chiều sâu và hiệu ứng nổi bật.</p>
+
+                <div class="prop-table">
+                    <div class="prop-row">
+                        <code>box-shadow: x y blur spread color;</code>
+                        <span>Bóng của hộp (x: ngang, y: dọc, blur: mờ, spread: lan)</span>
+                    </div>
+                    <div class="prop-row">
+                        <code>text-shadow: x y blur color;</code>
+                        <span>Bóng của chữ</span>
+                    </div>
+                    <div class="prop-row">
+                        <code>inset</code>
+                        <span>Bóng vào bên trong (box-shadow: inset 0 0 10px black)</span>
+                    </div>
+                </div>
+
+                <h3>🔍 Demo</h3>
+                <div class="demo-area">
+                    <div class="shadow-demos">
+                        <div class="sh-box sh-1">Bóng nhẹ</div>
+                        <div class="sh-box sh-2">Bóng nâng</div>
+                        <div class="sh-box sh-3">Bóng neon</div>
+                        <div class="sh-box sh-4">Bóng inset</div>
+                    </div>
+                    <p class="text-shadow-demo">Text Shadow Glow ✨</p>
+                </div>
+
+                <div class="code-block">
+                    <pre><code>/* Bóng nâng phần tử lên */
+.card { box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
+
+/* Bóng neon glow */
+.neon { box-shadow: 0 0 20px #e91e63, 0 0 60px #e91e63; }
+
+/* Text shadow trong Gallery */
+h1 { text-shadow: 0 0 15px rgba(255, 0, 0, 0.5); }</code></pre>
+                </div>
+            </section>
+
+            <!-- ==================== 16. BORDER ==================== -->
+            <section id="sec-border" class="card">
+                <h2>16. Border & Border-Radius</h2>
+                <p class="desc">Viền bao quanh phần tử và bo góc.</p>
+
+                <div class="prop-table">
+                    <div class="prop-row">
+                        <code>border: 2px solid #fff;</code>
+                        <span>Viền: độ dày | kiểu (solid/dashed/dotted) | màu</span>
+                    </div>
+                    <div class="prop-row">
+                        <code>border-radius: 10px;</code>
+                        <span>Bo góc tất cả 4 góc</span>
+                    </div>
+                    <div class="prop-row">
+                        <code>border-radius: 50%;</code>
+                        <span>Bo thành hình tròn</span>
+                    </div>
+                    <div class="prop-row">
+                        <code>border-radius: 20px 0 20px 0;</code>
+                        <span>Bo riêng từng góc (top-left, top-right, bottom-right, bottom-left)</span>
+                    </div>
+                </div>
+
+                <h3>🔍 Demo</h3>
+                <div class="demo-area">
+                    <div class="border-demos">
+                        <div class="bd-box bd-solid">solid</div>
+                        <div class="bd-box bd-dashed">dashed</div>
+                        <div class="bd-box bd-dotted">dotted</div>
+                        <div class="bd-box bd-radius-sm">10px</div>
+                        <div class="bd-box bd-radius-lg">25px</div>
+                        <div class="bd-box bd-circle">50%</div>
+                    </div>
+                </div>
+
+                <div class="code-block">
+                    <pre><code>/* Gallery: bo góc cho ảnh */
+.photo-card {
+    border-radius: 10px;
+    overflow: hidden;  /* ẩn phần ảnh tràn ra ngoài vùng bo góc */
+}</code></pre>
+                </div>
+            </section>
+
+            <!-- ==================== 17. CSS SELECTORS ==================== -->
+            <section id="sec-selector" class="card">
+                <h2>17. CSS Selectors</h2>
+                <p class="desc">Cách "chọn" phần tử HTML để áp dụng CSS. Đây là nền tảng cốt lõi của CSS.</p>
+
+                <div class="prop-table">
+                    <div class="prop-row header-row">
+                        <code>Selector</code>
+                        <span>Ý nghĩa</span>
+                    </div>
+                    <div class="prop-row">
+                        <code>*</code>
+                        <span>Tất cả phần tử</span>
+                    </div>
+                    <div class="prop-row">
+                        <code>div</code>
+                        <span>Tất cả thẻ &lt;div&gt; (element selector)</span>
+                    </div>
+                    <div class="prop-row">
+                        <code>.class</code>
+                        <span>Phần tử có class="class"</span>
+                    </div>
+                    <div class="prop-row">
+                        <code>#id</code>
+                        <span>Phần tử có id="id" (chỉ 1 duy nhất)</span>
+                    </div>
+                    <div class="prop-row">
+                        <code>div p</code>
+                        <span>Tất cả &lt;p&gt; bên trong &lt;div&gt; (descendant)</span>
+                    </div>
+                    <div class="prop-row">
+                        <code>div > p</code>
+                        <span>&lt;p&gt; là con <strong>trực tiếp</strong> của &lt;div&gt;</span>
+                    </div>
+                    <div class="prop-row">
+                        <code>div + p</code>
+                        <span>&lt;p&gt; đứng <strong>ngay sau</strong> &lt;div&gt; (sibling)</span>
+                    </div>
+                    <div class="prop-row">
+                        <code>div ~ p</code>
+                        <span>Tất cả &lt;p&gt; đứng <strong>sau</strong> &lt;div&gt; (general sibling)</span>
+                    </div>
+                    <div class="prop-row">
+                        <code>[attr="val"]</code>
+                        <span>Phần tử có thuộc tính attr="val"</span>
+                    </div>
+                </div>
+
+                <div class="code-block">
+                    <pre><code>/* Gallery dùng các selector này: */
+
+.gallery { }                /* class selector */
+.photo-card { }             /* class selector */
+.photo-card img { }         /* descendant: img bên trong .photo-card */
+.photo-card:hover { }       /* pseudo-class: khi hover .photo-card */
+.photo-card:hover img { }   /* descendant + pseudo: img trong card đang hover */
+
+/* Selector phức tạp nhất trong Gallery: */
+.gallery:hover .photo-card:not(:hover) {
+    /* Khi hover gallery → chọn các photo-card KHÔNG được hover */
+    flex: 0.4;
+    opacity: 0.6;
+}</code></pre>
+                </div>
+            </section>
+
+            <!-- ========== GALLERY BREAKDOWN ========== -->
+            <section class="card card-highlight">
+                <h2>🎯 Phân Tích Gallery Chill Của Bạn</h2>
+                <p class="desc">Tổng hợp tất cả thuộc tính CSS đã dùng trong Gallery, giải thích từng dòng:</p>
+
+                <div class="code-block code-gallery">
+                    <pre><code>/* === BODY === */
+body {
+    margin: 0;                    /* Bỏ khoảng trắng mặc định */
+    height: 100vh;                /* Cao bằng viewport (toàn màn hình) */
+    display: flex;                /* Bật Flexbox */
+    flex-direction: column;       /* Xếp theo chiều dọc (h1 trên, gallery dưới) */
+    align-items: center;          /* Căn giữa theo ngang */
+    justify-content: center;      /* Căn giữa theo dọc */
+    background: radial-gradient(  /* Gradient tỏa tròn từ tâm */
+        circle at center,
+        rgb(206, 17, 159),        /* Tâm: màu hồng tím */
+        black                     /* Rìa: đen */
+    );
+}
+
+/* === TIÊU ĐỀ === */
+h1 {
+    color: #fff;                  /* Chữ trắng */
+    font-family: 'Segoe UI';     /* Font chữ */
+    font-size: 5rem;              /* Cỡ chữ 80px (5 × 16) */
+    letter-spacing: 3px;          /* Giãn cách chữ cái */
+    font-weight: bold;            /* In đậm */
+    text-transform: uppercase;    /* VIẾT HOA toàn bộ */
+    margin-bottom: 2.5rem;        /* Cách gallery phía dưới */
+    text-shadow: 0 0 15px         /* Hiệu ứng phát sáng đỏ */
+        rgba(255, 0, 0, 0.5);
+}
+
+/* === GALLERY CONTAINER === */
+.gallery {
+    display: flex;                /* Flexbox: xếp ảnh ngang */
+    width: 120vw;                 /* Rộng 120% viewport */
+    max-width: 2400px;            /* Giới hạn tối đa */
+    height: 1200px;               /* Chiều cao cố định */
+    gap: 12px;                    /* Khoảng cách giữa các ảnh */
+}
+
+/* === MỖI Ô ẢNH === */
+.photo-card {
+    position: relative;           /* Để con absolute có thể dựa vào */
+    flex: 1;                      /* Chia đều không gian */
+    overflow: hidden;             /* Ẩn phần ảnh tràn (vì zoom 110%) */
+    border-radius: 10px;          /* Bo góc */
+    cursor: pointer;              /* Con trỏ tay khi hover */
+    transition: flex 0.8s         /* Hiệu ứng mượt khi thay đổi flex */
+        cubic-bezier(0.25, 1, 0.3, 1);
+}
+
+/* === ẢNH TRONG Ô === */
+.photo-card img {
+    width: 100%;                  /* Full chiều ngang ô */
+    height: 100%;                 /* Full chiều cao ô */
+    object-fit: cover;            /* Crop ảnh vừa khít, không méo */
+    transform: scale(1.1);        /* Zoom 110% sẵn */
+    transition: transform 0.8s   /* Hiệu ứng zoom mượt */
+        cubic-bezier(0.25, 1, 0.3, 1);
+}
+
+/* === HOVER Ô ẢNH === */
+.photo-card:hover {
+    flex: 5;                      /* Ô hover mở rộng gấp 5 lần */
+}
+
+.photo-card:hover img {
+    transform: scale(1);          /* Zoom về 100% → hiệu ứng zoom-out */
+}
+
+/* === CÁC Ô KHÔNG HOVER === */
+.gallery:hover .photo-card:not(:hover) {
+    flex: 0.4;                    /* Thu nhỏ lại */
+    opacity: 0.6;                 /* Mờ đi 40% → nổi bật ô hover */
+}</code></pre>
+                </div>
+            </section>
+
+        </main>
+
+    </div> <!-- end .page-wrapper -->
+
+    <!-- PAGE NAVIGATION -->
+    <nav
+        style="position:fixed;bottom:0;left:0;right:0;z-index:9999;background:rgba(10,10,26,0.95);backdrop-filter:blur(10px);border-top:1px solid rgba(139,92,246,0.2);padding:8px 16px;display:flex;justify-content:center;gap:8px;flex-wrap:wrap">
+        <a href="index.html"
+            style="padding:6px 14px;background:rgba(139,92,246,0.2);border:1px solid rgba(139,92,246,0.3);border-radius:6px;color:#c4b5fd;text-decoration:none;font-size:0.78rem;font-weight:600;transition:all 0.2s"
+            onmouseover="this.style.background='rgba(139,92,246,0.4)'"
+            onmouseout="this.style.background='rgba(139,92,246,0.2)'">🏠 Trang chủ</a>
+        <a href="html-cheatsheet.html"
+            style="padding:6px 14px;background:rgba(251,146,60,0.15);border:1px solid rgba(251,146,60,0.3);border-radius:6px;color:#fdba74;text-decoration:none;font-size:0.78rem;font-weight:600;transition:all 0.2s"
+            onmouseover="this.style.background='rgba(251,146,60,0.3)'"
+            onmouseout="this.style.background='rgba(251,146,60,0.15)'">📋 HTML Cheat Sheet</a>
+        <a href="css-demo.html"
+            style="padding:6px 14px;background:rgba(244,114,182,0.15);border:1px solid rgba(244,114,182,0.3);border-radius:6px;color:#f9a8d4;text-decoration:none;font-size:0.78rem;font-weight:600;transition:all 0.2s"
+            onmouseover="this.style.background='rgba(244,114,182,0.3)'"
+            onmouseout="this.style.background='rgba(244,114,182,0.15)'">🎨 CSS Demo</a>
+    </nav>
+
+    <!-- ========== FOOTER ========== -->
+    <footer style="padding-bottom:60px">
+        <p>Made with 💖 for learning CSS — 2026</p>
+    </footer>
+
+    <!-- ========== SIDEBAR TOGGLE (mobile) ========== -->
+    <button class="toc-toggle" id="toc-toggle" aria-label="Toggle menu">
+        <span>☰</span>
+    </button>
+
+    <!-- ========== ACTIVE SECTION SCRIPT ========== -->
+    <script>
+        // Highlight active TOC link based on scroll position
+        const tocLinks = document.querySelectorAll('.toc-link');
+        const sections = document.querySelectorAll('section[id]');
+        const sidebar = document.getElementById('sidebar-toc');
+        const toggleBtn = document.getElementById('toc-toggle');
+
+        // IntersectionObserver to detect which section is in view
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const id = entry.target.getAttribute('id');
+                    tocLinks.forEach(link => {
+                        link.classList.remove('active');
+                        if (link.getAttribute('href') === '#' + id) {
+                            link.classList.add('active');
+                            // Scroll the active link into view in sidebar
+                            link.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+                        }
+                    });
+                }
+            });
+        }, {
+            rootMargin: '-10% 0px -70% 0px',
+            threshold: 0
+        });
+
+        sections.forEach(section => observer.observe(section));
+
+        // Mobile toggle
+        toggleBtn.addEventListener('click', () => {
+            sidebar.classList.toggle('open');
+            toggleBtn.classList.toggle('active');
+        });
+
+        // Close sidebar on link click (mobile)
+        tocLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                if (window.innerWidth <= 1024) {
+                    sidebar.classList.remove('open');
+                    toggleBtn.classList.remove('active');
+                }
+            });
+        });
+
+        // Restart fill-mode demo animation
+        function restartFillDemo() {
+            const items = document.querySelectorAll('.anim-fill-none, .anim-fill-forwards, .anim-fill-backwards, .anim-fill-both');
+            items.forEach(el => {
+                const classes = [...el.classList];
+                el.style.animation = 'none';
+                el.offsetHeight; // trigger reflow
+                el.style.animation = '';
+            });
+        }
+    </script>
+
+</body>
+
+</html>

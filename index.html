@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📚 Tổng Hợp Ôn Lại HTML & CSS</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&family=Fira+Code:wght@400;500&display=swap"
+        rel="stylesheet">
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0a0a1a;
+            color: #e2e8f0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* === HERO === */
+        .hero {
+            width: 100%;
+            text-align: center;
+            padding: 60px 20px 40px;
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.15), rgba(236, 72, 153, 0.1));
+            border-bottom: 1px solid rgba(139, 92, 246, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(139, 92, 246, 0.15), transparent 70%);
+            top: -100px;
+            right: -100px;
+            border-radius: 50%;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #f472b6, #818cf8, #38bdf8);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 12px;
+            position: relative;
+        }
+
+        .hero p {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 1.05rem;
+            position: relative;
+        }
+
+        /* === CARDS GRID === */
+        .cards-container {
+            max-width: 900px;
+            width: 100%;
+            padding: 40px 20px 60px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .nav-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 28px 24px;
+            text-decoration: none;
+            color: inherit;
+            transition: all 0.4s cubic-bezier(0.25, 1, 0.3, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, transparent, rgba(139, 92, 246, 0.06));
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        .nav-card:hover {
+            border-color: rgba(139, 92, 246, 0.4);
+            transform: translateY(-6px);
+            box-shadow: 0 12px 40px rgba(139, 92, 246, 0.15);
+        }
+
+        .nav-card:hover::before {
+            opacity: 1;
+        }
+
+        .nav-card .icon {
+            font-size: 2.5rem;
+            margin-bottom: 14px;
+            display: block;
+        }
+
+        .nav-card h2 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: #e0e0ff;
+            position: relative;
+        }
+
+        .nav-card p {
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.45);
+            line-height: 1.5;
+            position: relative;
+        }
+
+        .nav-card .tag {
+            display: inline-block;
+            margin-top: 14px;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.72rem;
+            font-weight: 600;
+            position: relative;
+        }
+
+        .tag-html {
+            background: rgba(251, 146, 60, 0.15);
+            color: #fdba74;
+            border: 1px solid rgba(251, 146, 60, 0.3);
+        }
+
+        .tag-css {
+            background: rgba(56, 189, 248, 0.15);
+            color: #7dd3fc;
+            border: 1px solid rgba(56, 189, 248, 0.3);
+        }
+
+        .tag-md {
+            background: rgba(74, 222, 128, 0.15);
+            color: #86efac;
+            border: 1px solid rgba(74, 222, 128, 0.3);
+        }
+
+        /* === FOOTER === */
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: rgba(255, 255, 255, 0.3);
+            font-size: 0.8rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            width: 100%;
+        }
+
+        @media (max-width: 600px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .cards-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="hero">
+        <h1>📚 Tổng Hợp Ôn Lại HTML & CSS</h1>
+        <p>Tất cả tài liệu cheat sheet, reference & demo — tại một nơi</p>
+    </header>
+
+    <div class="cards-container">
+
+        <!-- HTML Cheat Sheet -->
+        <a href="html-cheatsheet.html" class="nav-card">
+            <span class="icon">📋</span>
+            <h2>HTML5 Cheat Sheet</h2>
+            <p>Tài liệu ghi nhớ đầy đủ HTML — Từ cấu trúc cơ bản, thẻ văn bản, form, table đến semantic.</p>
+            <span class="tag tag-html">HTML</span>
+        </a>
+
+        <!-- CSS Reference -->
+        <a href="css-reference.html" class="nav-card">
+            <span class="icon">📘</span>
+            <h2>CSS Reference Guide</h2>
+            <p>Hướng dẫn trực quan tất cả thuộc tính CSS — Display, Flexbox, Grid, Position, Animation & more.</p>
+            <span class="tag tag-css">CSS</span>
+        </a>
+
+        <!-- CSS Demo -->
+        <a href="css-demo.html" class="nav-card">
+            <span class="icon">🎨</span>
+            <h2>CSS Demo — Minh Hoạ</h2>
+            <p>Xem từng thuộc tính CSS hoạt động trực quan — Selector, Box Model, Flexbox, Grid, Transition, Animation.
+            </p>
+            <span class="tag tag-css">CSS Demo</span>
+        </a>
+
+        <!-- HTML Cheatsheet MD -->
+        <a href="html-cheatsheet.md" class="nav-card">
+            <span class="icon">📝</span>
+            <h2>HTML Cheat Sheet (MD)</h2>
+            <p>Phiên bản Markdown của HTML cheat sheet — dễ đọc trên GitHub, copy nhanh.</p>
+            <span class="tag tag-md">Markdown</span>
+        </a>
+
+        <!-- CSS Cheatsheet MD -->
+        <a href="css-cheatsheet.md" class="nav-card">
+            <span class="icon">📝</span>
+            <h2>CSS Cheat Sheet (MD)</h2>
+            <p>Phiên bản Markdown của CSS cheat sheet — tổng hợp tất cả thuộc tính & giá trị.</p>
+            <span class="tag tag-md">Markdown</span>
+        </a>
+
+    </div>
+
+    <footer>
+        <p>Made with 💖 for learning HTML & CSS — 2026</p>
+    </footer>
+
+</body>
+
+</html>

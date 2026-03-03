@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Demo — Minh Hoạ Trực Quan</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&family=Fira+Code:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css-demo.css">
+</head>
+
+<body>
+
+    <!-- ========== HERO ========== -->
+    <header class="hero">
+        <h1>🎨 CSS Demo — Minh Hoạ Trực Quan</h1>
+        <p class="subtitle">Xem từng thuộc tính CSS hoạt động — kết hợp với <a href="css-cheatsheet.md"
+                class="link">Cheat Sheet (MD)</a></p>
+    </header>
+
+    <div class="page-wrapper">
+
+        <!-- ========== SIDEBAR ========== -->
+        <nav class="toc" id="toc">
+            <h2>📑 Demo</h2>
+            <ul>
+                <li><a href="#sec-selector">1. Selector</a></li>
+                <li><a href="#sec-boxmodel">2. Box Model</a></li>
+                <li><a href="#sec-display">3. Display</a></li>
+                <li><a href="#sec-position">4. Position</a></li>
+                <li><a href="#sec-flexbox">5. Flexbox</a></li>
+                <li><a href="#sec-grid">6. Grid</a></li>
+                <li><a href="#sec-text">7. Text & Font</a></li>
+                <li><a href="#sec-colors">8. Màu & Gradient</a></li>
+                <li><a href="#sec-transition">9. Transition</a></li>
+                <li><a href="#sec-transform">10. Transform</a></li>
+                <li><a href="#sec-animation">11. Animation</a></li>
+                <li><a href="#sec-responsive">12. Responsive</a></li>
+            </ul>
+        </nav>
+
+        <!-- ========== MAIN ========== -->
+        <main>
+
+            <!-- ===== 1. SELECTOR ===== -->
+            <section id="sec-selector" class="card">
+                <h2>1. 🎯 Selector Demo</h2>
+                <p class="desc">Click vào từng selector bên dưới để thấy phần tử nào được chọn.</p>
+
+                <!-- Demo: Pseudo-class -->
+                <h3>:hover / :nth-child</h3>
+                <div class="demo-area">
+                    <p class="demo-label">Hover vào các ô — :nth-child(odd) có viền nét đứt</p>
+                    <div class="selector-demo">
+                        <div class="sel-box">1</div>
+                        <div class="sel-box">2</div>
+                        <div class="sel-box">3</div>
+                        <div class="sel-box">4</div>
+                        <div class="sel-box">5</div>
+                        <div class="sel-box">6</div>
+                    </div>
+                </div>
+
+                <!-- Demo: ::before / ::after -->
+                <h3>::before & ::after</h3>
+                <div class="demo-area">
+                    <p class="pseudo-el-demo">Tôi có nội dung ảo ở hai bên!</p>
+                </div>
+
+                <div class="code-block">
+                    <pre><code>/* :nth-child(odd) — chọn phần tử lẻ */
+.sel-box:nth-child(odd) { border-style: dashed; }
+
+/* :hover — đổi khi rê chuột */
+.sel-box:hover { background: rgba(139,92,246,0.4); transform: scale(1.1); }
+
+/* ::before / ::after — nội dung ảo */
+.demo::before { content: "👉 "; }
+.demo::after  { content: " ✅"; }</code></pre>
+                </div>
+            </section>
+
+            <!-- ===== 2. BOX MODEL ===== -->
+            <section id="sec-boxmodel" class="card">
+                <h2>2. 📦 Box Model Demo</h2>
+                <p class="desc">Mọi phần tử = Content → Padding → Border → Margin</p>
+                <div class="demo-area">
+                    <div class="box-model-visual">
+                        <div class="bm-margin">
+                            <span class="bm-label">margin: 20px</span>
+                            <div class="bm-border">
+                                <span class="bm-label">border: 4px</span>
+                                <div class="bm-padding">
+                                    <span class="bm-label">padding: 20px</span>
+                                    <div class="bm-content">Content</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <h3>box-sizing so sánh</h3>
+                <div class="demo-area">
+                    <p class="demo-label">Cả 2 đều width: 200px, padding: 20px, border: 4px</p>
+                    <div style="display:flex; gap:30px; flex-wrap:wrap; align-items:start">
+                        <div>
+                            <p class="demo-hint">content-box (mặc định)</p>
+                            <div class="bs-content-box">200px + thêm padding + border = <strong>248px thực tế!</strong>
+                            </div>
+                        </div>
+                        <div>
+                            <p class="demo-hint">border-box ⭐</p>
+                            <div class="bs-border-box">200px TỔNG CỘNG (gồm padding + border)</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== 3. DISPLAY ===== -->
+            <section id="sec-display" class="card">
+                <h2>3. 🔲 Display Demo</h2>
+
+                <h3>block vs inline vs inline-block</h3>
+                <div class="demo-area">
+                    <p class="demo-label">display: block — chiếm trọn dòng</p>
+                    <div class="d-block-demo">Block 1</div>
+                    <div class="d-block-demo">Block 2</div>
+                </div>
+                <div class="demo-area">
+                    <p class="demo-label">display: inline — cùng hàng, KHÔNG set width/height</p>
+                    <span class="d-inline-demo">Inline A</span>
+                    <span class="d-inline-demo">Inline B</span>
+                    <span class="d-inline-demo">Inline C</span>
+                </div>
+                <div class="demo-area">
+                    <p class="demo-label">display: inline-block — cùng hàng + set được kích thước</p>
+                    <span class="d-iblock-demo">120×50</span>
+                    <span class="d-iblock-demo" style="width:160px;height:60px">160×60</span>
+                    <span class="d-iblock-demo">120×50</span>
+                </div>
+
+                <h3>none vs visibility: hidden</h3>
+                <div class="demo-area">
+                    <div style="display:flex;gap:30px;flex-wrap:wrap">
+                        <div>
+                            <p class="demo-hint">Bình thường (3 ô)</p>
+                            <div style="display:flex;gap:6px">
+                                <div class="cmp-box">A</div>
+                                <div class="cmp-box">B</div>
+                                <div class="cmp-box">C</div>
+                            </div>
+                        </div>
+                        <div>
+                            <p class="demo-hint">display: none (B mất, KHÔNG chiếm chỗ)</p>
+                            <div style="display:flex;gap:6px">
+                                <div class="cmp-box">A</div>
+                                <div class="cmp-box" style="display:none">B</div>
+                                <div class="cmp-box">C</div>
+                            </div>
+                        </div>
+                        <div>
+                            <p class="demo-hint">visibility: hidden (B ẩn, VẪN chiếm chỗ)</p>
+                            <div style="display:flex;gap:6px">
+                                <div class="cmp-box">A</div>
+                                <div class="cmp-box" style="visibility:hidden">B</div>
+                                <div class="cmp-box">C</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== 4. POSITION ===== -->
+            <section id="sec-position" class="card">
+                <h2>4. 📌 Position Demo</h2>
+                <div class="demo-area">
+                    <div class="pos-container">
+                        <div class="pos-static">static (mặc định)</div>
+                        <div class="pos-relative">relative (dời 20px ↘)</div>
+                        <div class="pos-absolute">absolute (góc phải-trên)</div>
+                        <!-- Fixed demo note -->
+                        <p class="demo-hint" style="margin-top:80px">fixed = cố định trên viewport (không demo ở
+                            đây)<br>sticky = dính khi cuộn (thử sidebar bên trái!)</p>
+                    </div>
+                </div>
+                <div class="code-block">
+                    <pre><code>.parent    { position: relative; }
+.child     { position: absolute; top: 0; right: 0; }
+.navbar    { position: fixed; top: 0; width: 100%; z-index: 999; }
+.header    { position: sticky; top: 0; }</code></pre>
+                </div>
+            </section>
+
+            <!-- ===== 5. FLEXBOX ===== -->
+            <section id="sec-flexbox" class="card">
+                <h2>5. 💪 Flexbox Demo</h2>
+                <p class="desc">Layout 1 chiều — sắp xếp theo hàng hoặc cột.</p>
+
+                <h3>justify-content (trục chính)</h3>
+                <div class="demo-area">
+                    <p class="demo-label">flex-start</p>
+                    <div class="flex-demo" style="justify-content:flex-start">
+                        <div class="fi">1</div>
+                        <div class="fi">2</div>
+                        <div class="fi">3</div>
+                    </div>
+                    <p class="demo-label">center</p>
+                    <div class="flex-demo" style="justify-content:center">
+                        <div class="fi">1</div>
+                        <div class="fi">2</div>
+                        <div class="fi">3</div>
+                    </div>
+                    <p class="demo-label">space-between</p>
+                    <div class="flex-demo" style="justify-content:space-between">
+                        <div class="fi">1</div>
+                        <div class="fi">2</div>
+                        <div class="fi">3</div>
+                    </div>
+                    <p class="demo-label">space-evenly</p>
+                    <div class="flex-demo" style="justify-content:space-evenly">
+                        <div class="fi">1</div>
+                        <div class="fi">2</div>
+                        <div class="fi">3</div>
+                    </div>
+                </div>
+
+                <h3>align-items (trục phụ)</h3>
+                <div class="demo-area">
+                    <p class="demo-label">flex-start | center | stretch</p>
+                    <div style="display:flex;gap:16px;flex-wrap:wrap">
+                        <div class="flex-demo flex-tall" style="align-items:flex-start;flex:1;min-width:180px">
+                            <div class="fi" style="height:30px">1</div>
+                            <div class="fi" style="height:50px">2</div>
+                            <div class="fi" style="height:40px">3</div>
+                        </div>
+                        <div class="flex-demo flex-tall" style="align-items:center;flex:1;min-width:180px">
+                            <div class="fi" style="height:30px">1</div>
+                            <div class="fi" style="height:50px">2</div>
+                            <div class="fi" style="height:40px">3</div>
+                        </div>
+                        <div class="flex-demo flex-tall" style="align-items:stretch;flex:1;min-width:180px">
+                            <div class="fi">1</div>
+                            <div class="fi">2</div>
+                            <div class="fi">3</div>
+                        </div>
+                    </div>
+                </div>
+
+                <h3>flex-direction</h3>
+                <div class="demo-area">
+                    <div style="display:flex;gap:20px;flex-wrap:wrap">
+                        <div style="flex:1;min-width:200px">
+                            <p class="demo-label">row (ngang)</p>
+                            <div class="flex-demo" style="flex-direction:row">
+                                <div class="fi">1</div>
+                                <div class="fi">2</div>
+                                <div class="fi">3</div>
+                            </div>
+                        </div>
+                        <div style="flex:1;min-width:200px">
+                            <p class="demo-label">column (dọc)</p>
+                            <div class="flex-demo" style="flex-direction:column;height:auto">
+                                <div class="fi">1</div>
+                                <div class="fi">2</div>
+                                <div class="fi">3</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <h3>flex: grow</h3>
+                <div class="demo-area">
+                    <p class="demo-label">flex:1 | flex:2 | flex:1 → ô giữa gấp đôi</p>
+                    <div class="flex-demo">
+                        <div class="fi" style="flex:1">flex:1</div>
+                        <div class="fi fi-accent" style="flex:2">flex:2</div>
+                        <div class="fi" style="flex:1">flex:1</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== 6. GRID ===== -->
+            <section id="sec-grid" class="card">
+                <h2>6. 🔲 Grid Demo</h2>
+                <p class="desc">Layout 2 chiều — hàng VÀ cột cùng lúc.</p>
+
+                <h3>Grid 3 cột + span</h3>
+                <div class="demo-area">
+                    <div class="grid-demo">
+                        <div class="gi">1</div>
+                        <div class="gi">2</div>
+                        <div class="gi">3</div>
+                        <div class="gi gi-span2">4 — span 2 cột</div>
+                        <div class="gi">5</div>
+                    </div>
+                </div>
+
+                <h3>Grid Template Areas</h3>
+                <div class="demo-area">
+                    <div class="grid-areas-demo">
+                        <div class="ga-header">header</div>
+                        <div class="ga-nav">nav</div>
+                        <div class="ga-main">main</div>
+                        <div class="ga-aside">aside</div>
+                        <div class="ga-footer">footer</div>
+                    </div>
+                </div>
+
+                <h3>auto-fill + minmax (Responsive Grid)</h3>
+                <div class="demo-area">
+                    <p class="demo-label">Thu nhỏ cửa sổ để thấy grid tự xuống dòng!</p>
+                    <div class="grid-auto-demo">
+                        <div class="gi">Card 1</div>
+                        <div class="gi">Card 2</div>
+                        <div class="gi">Card 3</div>
+                        <div class="gi">Card 4</div>
+                        <div class="gi">Card 5</div>
+                        <div class="gi">Card 6</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== 7. TEXT & FONT ===== -->
+            <section id="sec-text" class="card">
+                <h2>7. ✍️ Text & Font Demo</h2>
+                <div class="demo-area">
+                    <p class="txt-demo" style="font-size:2rem;font-weight:900;color:#f472b6">font-size: 2rem;
+                        font-weight: 900</p>
+                    <p class="txt-demo"
+                        style="letter-spacing:8px;text-transform:uppercase;color:#a78bfa;font-size:0.9rem">
+                        letter-spacing: 8px; text-transform: uppercase</p>
+                    <p class="txt-demo" style="text-decoration:line-through;opacity:0.5">text-decoration: line-through;
+                        opacity: 0.5</p>
+                    <p class="txt-demo" style="font-style:italic;text-align:right;color:#38bdf8">font-style: italic;
+                        text-align: right</p>
+                    <p class="txt-demo txt-ellipsis">text-overflow: ellipsis — Đây là một đoạn văn bản rất dài sẽ bị cắt
+                        ngắn và hiện dấu ba chấm ở cuối khi không đủ chỗ hiển thị toàn bộ nội dung</p>
+                    <p class="txt-demo"
+                        style="text-shadow:0 0 15px rgba(244,114,182,0.8);color:#f9a8d4;font-size:1.3rem">text-shadow:
+                        glow effect ✨</p>
+                </div>
+            </section>
+
+            <!-- ===== 8. MÀU & GRADIENT ===== -->
+            <section id="sec-colors" class="card">
+                <h2>8. 🎨 Màu Sắc & Gradient Demo</h2>
+                <div class="demo-area">
+                    <div class="color-demos">
+                        <div class="clr-box" style="background:#ff6b6b"><span>#ff6b6b</span></div>
+                        <div class="clr-box" style="background:rgb(99,102,241)"><span>rgb(99,102,241)</span></div>
+                        <div class="clr-box" style="background:rgba(244,114,182,0.6)"><span>rgba(0.6)</span></div>
+                        <div class="clr-box" style="background:hsl(280,80%,60%)"><span>hsl(280,80%,60%)</span></div>
+                    </div>
+                </div>
+                <h3>Gradient</h3>
+                <div class="demo-area">
+                    <div class="gradient-demos">
+                        <div class="grad-box" style="background:linear-gradient(135deg,#667eea,#764ba2)">
+                            <span>linear-gradient</span>
+                        </div>
+                        <div class="grad-box" style="background:radial-gradient(circle,#f472b6,#1a1a2e)">
+                            <span>radial-gradient</span>
+                        </div>
+                        <div class="grad-box"
+                            style="background:conic-gradient(#f472b6,#a78bfa,#38bdf8,#34d399,#fbbf24,#f472b6)">
+                            <span>conic-gradient</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== 9. TRANSITION ===== -->
+            <section id="sec-transition" class="card">
+                <h2>9. ⚡ Transition Demo</h2>
+                <p class="desc">Hover vào để thấy hiệu ứng chuyển đổi mượt!</p>
+                <div class="demo-area">
+                    <div class="tr-demos">
+                        <div class="tr-track"><span class="tr-label">ease</span>
+                            <div class="tr-ball tr-ease"></div>
+                        </div>
+                        <div class="tr-track"><span class="tr-label">linear</span>
+                            <div class="tr-ball tr-linear"></div>
+                        </div>
+                        <div class="tr-track"><span class="tr-label">ease-in-out</span>
+                            <div class="tr-ball tr-eio"></div>
+                        </div>
+                        <div class="tr-track"><span class="tr-label">cubic-bezier</span>
+                            <div class="tr-ball tr-cubic"></div>
+                        </div>
+                    </div>
+                    <p class="demo-hint">↑ Hover vào track để thấy bóng di chuyển với timing khác nhau</p>
+                </div>
+
+                <h3>Button Transition</h3>
+                <div class="demo-area" style="display:flex;gap:12px;flex-wrap:wrap">
+                    <button class="btn-demo btn-bg">Hover: Background</button>
+                    <button class="btn-demo btn-scale">Hover: Scale</button>
+                    <button class="btn-demo btn-shadow">Hover: Shadow</button>
+                    <button class="btn-demo btn-all">Hover: All ⭐</button>
+                </div>
+            </section>
+
+            <!-- ===== 10. TRANSFORM ===== -->
+            <section id="sec-transform" class="card">
+                <h2>10. 🔄 Transform Demo</h2>
+                <p class="desc">Hover vào từng ô để thấy hiệu ứng biến đổi.</p>
+                <div class="demo-area">
+                    <div class="tf-demos">
+                        <div class="tf-box tf-translate">translate<br><small>hover!</small></div>
+                        <div class="tf-box tf-scale">scale<br><small>hover!</small></div>
+                        <div class="tf-box tf-rotate">rotate<br><small>hover!</small></div>
+                        <div class="tf-box tf-skew">skew<br><small>hover!</small></div>
+                        <div class="tf-box tf-combo">combo<br><small>hover!</small></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== 11. ANIMATION ===== -->
+            <section id="sec-animation" class="card">
+                <h2>11. 🎬 Animation Demo</h2>
+                <p class="desc">Animation tự chạy — không cần hover!</p>
+                <div class="demo-area">
+                    <div class="anim-demos">
+                        <div class="anim-box anim-bounce">bounce</div>
+                        <div class="anim-box anim-spin">spin</div>
+                        <div class="anim-box anim-pulse">pulse</div>
+                        <div class="anim-box anim-slide">slide</div>
+                        <div class="anim-box anim-shake">shake</div>
+                    </div>
+                </div>
+                <div class="code-block">
+                    <pre><code>@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-30px); }
+}
+.ball { animation: bounce 1s ease infinite alternate; }</code></pre>
+                </div>
+            </section>
+
+            <!-- ===== 12. RESPONSIVE ===== -->
+            <section id="sec-responsive" class="card">
+                <h2>12. 📱 Responsive Demo</h2>
+                <p class="desc">Thu nhỏ cửa sổ trình duyệt để thấy layout thay đổi!</p>
+                <div class="demo-area">
+                    <div class="resp-demo">
+                        <div class="resp-box">Box 1</div>
+                        <div class="resp-box">Box 2</div>
+                        <div class="resp-box">Box 3</div>
+                        <div class="resp-box">Box 4</div>
+                    </div>
+                    <p class="demo-hint">↑ Desktop: 4 cột | Tablet (≤900px): 2 cột | Mobile (≤600px): 1 cột</p>
+                </div>
+                <div class="demo-area">
+                    <p class="demo-label">Viewport info:</p>
+                    <div class="viewport-info" id="viewport-info"></div>
+                </div>
+                <div class="code-block">
+                    <pre><code>/* Mobile First approach */
+.container { flex-direction: column; }
+
+@media (min-width: 768px)  { .container { flex-direction: row; } }
+@media (min-width: 1024px) { .container { max-width: 1200px; } }</code></pre>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- PAGE NAVIGATION -->
+    <nav
+        style="position:fixed;bottom:0;left:0;right:0;z-index:9999;background:rgba(10,10,26,0.95);backdrop-filter:blur(10px);border-top:1px solid rgba(139,92,246,0.2);padding:8px 16px;display:flex;justify-content:center;gap:8px;flex-wrap:wrap">
+        <a href="index.html"
+            style="padding:6px 14px;background:rgba(139,92,246,0.2);border:1px solid rgba(139,92,246,0.3);border-radius:6px;color:#c4b5fd;text-decoration:none;font-size:0.78rem;font-weight:600;transition:all 0.2s"
+            onmouseover="this.style.background='rgba(139,92,246,0.4)'"
+            onmouseout="this.style.background='rgba(139,92,246,0.2)'">🏠 Trang chủ</a>
+        <a href="html-cheatsheet.html"
+            style="padding:6px 14px;background:rgba(251,146,60,0.15);border:1px solid rgba(251,146,60,0.3);border-radius:6px;color:#fdba74;text-decoration:none;font-size:0.78rem;font-weight:600;transition:all 0.2s"
+            onmouseover="this.style.background='rgba(251,146,60,0.3)'"
+            onmouseout="this.style.background='rgba(251,146,60,0.15)'">📋 HTML Cheat Sheet</a>
+        <a href="css-reference.html"
+            style="padding:6px 14px;background:rgba(56,189,248,0.15);border:1px solid rgba(56,189,248,0.3);border-radius:6px;color:#7dd3fc;text-decoration:none;font-size:0.78rem;font-weight:600;transition:all 0.2s"
+            onmouseover="this.style.background='rgba(56,189,248,0.3)'"
+            onmouseout="this.style.background='rgba(56,189,248,0.15)'">📘 CSS Reference</a>
+    </nav>
+
+    <!-- FOOTER -->
+    <footer class="site-footer" style="padding-bottom:60px">
+        <p>🎨 CSS Demo — Minh hoạ trực quan cho <a href="css-cheatsheet.md">CSS Cheat Sheet</a></p>
+        <p>Kết hợp với <a href="css-reference.html">CSS Reference</a> · <a href="html-cheatsheet.html">HTML Cheat
+                Sheet</a></p>
+    </footer>
+
+    <!-- Viewport info script -->
+    <script>
+        function updateViewport() {
+            const el = document.getElementById('viewport-info');
+            if (el) {
+                const w = window.innerWidth;
+                let device = 'Desktop (>1024px)';
+                if (w <= 600) device = '📱 Mobile (≤600px)';
+                else if (w <= 900) device = '📱 Tablet (≤900px)';
+                el.innerHTML = `<strong>${w}px</strong> × ${window.innerHeight}px — ${device}`;
+            }
+        }
+        updateViewport();
+        window.addEventListener('resize', updateViewport);
+    </script>
+</body>
+
+</html>
